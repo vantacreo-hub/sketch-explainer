@@ -11,7 +11,7 @@
     {
       "text": "Two bakeries. Same street. Only one made it to Christmas.",
       "image": "scenes/01.png",
-      "prompt": "two small bakeries side by side on a street, one with a pastel blue awning and one with an orange awning, bakers standing proudly in front of each, morning light"
+      "prompt": "two cartoon bakers standing side by side on a quiet cobblestone street in front of two small shops with striped awnings, plain blank windows and plain walls, no signboards, morning light"
     },
     {
       "text": "Bakery A cut prices. Then cut them again. Basically a bread yard sale.",
@@ -21,12 +21,12 @@
     {
       "text": "Customers loved it. The owner ate cereal for dinner and slept in the stockroom.",
       "image": "scenes/03.png",
-      "prompt": "a long line of happy customers outside a bakery while the exhausted baker sleeps on flour sacks in the stockroom holding a bowl of cereal"
+      "prompt": "a long line of happy cartoon customers waiting outside a shop door, in the foreground an exhausted baker asleep on stacked flour sacks with a cereal bowl on his chest, plain walls, no signboards"
     },
     {
       "text": "Bakery B baked fewer loaves, but knew everyone's name. And their dog's name.",
       "image": "scenes/04.png",
-      "prompt": "a friendly baker handing a loaf to a smiling customer, a dog wearing a tiny bow tie sitting nearby, warm cozy bakery"
+      "prompt": "close-up of a friendly baker handing a crusty loaf to a smiling customer across a wooden counter, a dog with a tiny bow tie sitting beside them, plain wall behind, no signs"
     },
     {
       "text": "Then flour got expensive. Bakery A had nothing left to cut but its own sanity.",
@@ -36,7 +36,7 @@
     {
       "text": "Moral: race to the bottom, and the bottom always wins.",
       "image": "scenes/06.png",
-      "prompt": "a baker sliding down a steep hill on a giant bread loaf toward a hole, while a cozy busy bakery thrives in the background"
+      "prompt": "a cartoon baker riding a giant bread loaf like a toboggan down a steep hill toward a cliff edge, plain pale sky, a tiny cozy shop far away in the distance, nothing in the corners"
     }
   ]
 }

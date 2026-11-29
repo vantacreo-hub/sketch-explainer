@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE_SEED = 1234
 TRIES = 3
 PASSES = 4
-POLLI_CROP_BOTTOM = 48  # watermark Pollinations
+POLLI_CROP_BOTTOM = 48
+CF_CROP_BOTTOM = 56  # watermark Pollinations
 
 HF_TOKEN = os.environ.get("HF_TOKEN", "").strip()
 HF_MODEL = os.environ.get("HF_MODEL", "black-forest-labs/FLUX.1-schnell")
@@ -117,8 +118,10 @@ def make_one(prompt: str, seed: int, out: Path) -> bool:
         img = Image.open(io.BytesIO(data))
         img.load()
         img = img.convert("RGB")
-        if PROVIDER == "pollinations":
-            img = img.crop((0, 0, img.width, img.height - POLLI_CROP_BOTTOM))
+        # Model kadang menambahkan tanda tangan palsu di tepi bawah: potong bagian itu.
+        crop = POLLI_CROP_BOTTOM if PROVIDER == "pollinations" else CF_CROP_BOTTOM if PROVIDER == "cf" else 0
+        if crop:
+            img = img.crop((0, 0, img.width, img.height - crop))
         img.save(out, "PNG")
         print(f"    OK ({img.size[0]}x{img.size[1]})")
         return True
