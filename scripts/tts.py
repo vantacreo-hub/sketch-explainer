@@ -10,6 +10,7 @@ import json
 import math
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import edge_tts
@@ -84,7 +85,20 @@ def main():
         audio_path = ROOT / "public" / audio_rel
         print(f"[{i}/{len(script['scenes'])}] {sc['text']}")
 
-        words = asyncio.run(synth(sc["text"], sc.get("voice", voice), sc.get("rate", rate), audio_path))
+        words = None
+        last_err = None
+        for attempt in range(1, 5):
+            # Percobaan terakhir memakai kecepatan normal bila kecepatan khusus ditolak.
+            r = sc.get("rate", rate) if attempt < 4 else "+0%"
+            try:
+                words = asyncio.run(synth(sc["text"], sc.get("voice", voice), r, audio_path))
+                break
+            except Exception as e:  # noqa: BLE001
+                last_err = e
+                print(f"    TTS gagal (percobaan {attempt}/4, rate {r}): {e!r}")
+                time.sleep(3 * attempt)
+        if words is None:
+            sys.exit(f"TTS gagal untuk adegan {i}: {last_err!r}")
         duration = probe_duration(audio_path)
         if not words:
             words = even_words(sc["text"], duration)
