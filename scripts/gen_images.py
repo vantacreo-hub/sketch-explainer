@@ -77,7 +77,7 @@ def fetch_cf(prompt: str, seed: int) -> bytes:
         f"https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}"
         "/ai/run/@cf/black-forest-labs/flux-1-schnell"
     )
-    body = json.dumps({"prompt": prompt[:2000], "steps": 6, "seed": seed}).encode()
+    body = json.dumps({"prompt": prompt[:2000], "steps": 6}).encode()
     req = urllib.request.Request(
         url,
         data=body,
@@ -90,6 +90,8 @@ def fetch_cf(prompt: str, seed: int) -> bytes:
         detail = e.read()[:300].decode("utf-8", "replace")
         if e.code in (401, 403):
             raise Fatal(f"Token Cloudflare ditolak ({e.code}): {detail}")
+        if e.code == 400:
+            raise Fatal(f"Permintaan ditolak Cloudflare (400): {detail}")
         if e.code == 429 or "neurons" in detail.lower() or "limit" in detail.lower():
             raise Fatal(f"Jatah gratis harian Cloudflare habis ({e.code}); coba lagi setelah 00:00 UTC: {detail}")
         raise RuntimeError(f"HTTP {e.code}: {detail}")
