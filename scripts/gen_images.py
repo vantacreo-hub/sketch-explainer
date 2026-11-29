@@ -20,6 +20,7 @@ SIZE = 1024
 BASE_SEED = 1234
 TRIES = 3
 PASSES = 4
+CROP_BOTTOM = 48  # piksel dari bawah, untuk membuang watermark
 
 
 def fetch(prompt: str, seed: int) -> bytes:
@@ -38,7 +39,10 @@ def make_one(prompt: str, seed: int, out: Path) -> bool:
         data = fetch(prompt, seed)
         img = Image.open(io.BytesIO(data))
         img.load()
-        img.convert("RGB").save(out, "PNG")
+        img = img.convert("RGB")
+        # Tier gratis menempelkan watermark di tepi bawah: potong bagian itu.
+        img = img.crop((0, 0, img.width, img.height - CROP_BOTTOM))
+        img.save(out, "PNG")
         print(f"    OK ({img.size[0]}x{img.size[1]})")
         return True
     except Exception as e:  # noqa: BLE001
