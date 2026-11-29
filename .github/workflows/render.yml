@@ -39,6 +39,19 @@ jobs:
       - name: Node deps
         run: npm install
 
+      - name: Buat gambar yang belum ada (Pollinations)
+        run: python3 scripts/gen_images.py
+
+      - name: Commit gambar baru ke repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/scenes
+          if ! git diff --cached --quiet; then
+            git commit -m "Add generated scene images"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
+
       - name: Narasi + render
         run: npm run build
 

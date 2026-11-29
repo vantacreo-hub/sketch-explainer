@@ -4,6 +4,7 @@
   "private": true,
   "description": "Video penjelasan bergaya sketsa dengan narasi TTS dan subtitle kata menyala, dirender dengan Remotion.",
   "scripts": {
+    "images": "python3 scripts/gen_images.py",
     "placeholders": "python3 scripts/placeholders.py",
     "tts": "python3 scripts/tts.py",
     "studio": "remotion studio",
