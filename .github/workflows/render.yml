@@ -41,6 +41,8 @@ jobs:
 
       - name: Buat gambar yang belum ada (Pollinations)
         timeout-minutes: 20
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python3 scripts/gen_images.py
 
       - name: Commit gambar baru ke repo

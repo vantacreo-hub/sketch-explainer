@@ -2,7 +2,7 @@
   "meta": {
     "channel": "Your Channel",
     "accent": "#2f6fed",
-    "stylePrompt": "loose black ink sketch with soft watercolor wash, off-white paper background, warm orange glow, hand-drawn linework, no text, no letters, no logos, centered composition, square 1:1"
+    "stylePrompt": "hand-painted watercolor and ink illustration, loose black ink linework with soft flat watercolor washes, warm orange accents, off-white paper background, storybook style, not a photograph, no text, no letters, no logos, centered composition"
   },
   "voice": "en-US-AndrewNeural",
   "rate": "+0%",
