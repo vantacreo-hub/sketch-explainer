@@ -4,18 +4,17 @@ import type {Word} from "./types";
 
 const {fontFamily} = loadFont("normal", {weights: ["800"], subsets: ["latin"]});
 
-// Kelompokkan kata: maksimal 4 kata per baris, atau putus di tanda baca.
+// Kelompokkan kata secara seimbang: maksimal 4 kata per baris,
+// dengan jumlah kata per kelompok dibuat sama rata (tidak ada kata yatim di akhir).
 const chunkWords = (words: Word[], max = 4): Word[][] => {
+  const groups = Math.ceil(words.length / max);
   const out: Word[][] = [];
-  let cur: Word[] = [];
-  for (const w of words) {
-    cur.push(w);
-    if (cur.length >= max || /[.!?,;:]$/.test(w.text)) {
-      out.push(cur);
-      cur = [];
-    }
+  let idx = 0;
+  for (let g = 0; g < groups; g++) {
+    const size = Math.ceil((words.length - idx) / (groups - g));
+    out.push(words.slice(idx, idx + size));
+    idx += size;
   }
-  if (cur.length) out.push(cur);
   return out;
 };
 
