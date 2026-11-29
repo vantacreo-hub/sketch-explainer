@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "slug": "video-01-truck-stop",
+    "channel": "Your Channel",
+    "accent": "#2f6fed",
+    "stylePrompt": "hand-painted watercolor and ink illustration, loose black ink linework with soft flat watercolor washes, warm orange accents, off-white paper background, storybook style, not a photograph, no text, no letters, no logos, centered composition"
+  },
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "scenes": [
+    {
+      "text": "Decades ago, long-haul buses crossed the country at night.",
+      "image": "scenes/01.png",
+      "prompt": "a long-distance bus driving along a dark highway under a crescent moon"
+    },
+    {
+      "text": "Along the road, dozens of tiny stands glowed in the dark.",
+      "image": "scenes/02.png",
+      "prompt": "a row of small roadside food stands with warm glowing lights along a highway at night"
+    },
+    {
+      "text": "Each one hoped the bus would pull over.",
+      "image": "scenes/03.png",
+      "prompt": "stall owners standing hopefully by the road, waving at an approaching bus"
+    },
+    {
+      "text": "But the driver never did.",
+      "image": "scenes/04.png",
+      "prompt": "a bus driving past the small stands without stopping, dust trailing behind"
+    },
+    {
+      "text": "Because every night, he stopped at the same big diner.",
+      "image": "scenes/05.png",
+      "prompt": "a large roadside diner with a big roof and a bus parked in front, passengers walking in"
+    },
+    {
+      "text": "A quiet deal: free meals for the crew, and passengers for the diner.",
+      "image": "scenes/06.png",
+      "prompt": "a bus driver shaking hands with a diner owner, plates of food on a table"
+    },
+    {
+      "text": "The little stands had great food. They just weren't part of the deal.",
+      "image": "scenes/07.png",
+      "prompt": "a small stand owner serving delicious food to nobody, empty stools, orange glow"
+    },
+    {
+      "text": "Being the best isn't always enough. You have to be where the decision is made.",
+      "image": "scenes/08.png",
+      "prompt": "a single lit path leading from the small stands towards the big diner, a map folded on the ground"
+    }
+  ]
+}
