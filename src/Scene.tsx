@@ -78,30 +78,32 @@ export const Scene: React.FC<{
         <Subtitles words={scene.words} time={frame / fps} accent={accent} />
       </div>
 
-      {/* Label channel */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: 110,
-          width: "100%",
-          display: "flex",
-          justifyContent: "center",
-        }}
-      >
+      {/* Label channel (disembunyikan bila kosong) */}
+      {channel.trim() ? (
         <div
           style={{
-            background: "#111",
-            color: "#fff",
-            fontFamily: "sans-serif",
-            fontWeight: 700,
-            fontSize: 30,
-            padding: "8px 26px",
-            borderRadius: 999,
+            position: "absolute",
+            bottom: 110,
+            width: "100%",
+            display: "flex",
+            justifyContent: "center",
           }}
         >
-          {channel}
+          <div
+            style={{
+              background: "#111",
+              color: "#fff",
+              fontFamily: "sans-serif",
+              fontWeight: 700,
+              fontSize: 30,
+              padding: "8px 26px",
+              borderRadius: 999,
+            }}
+          >
+            {channel}
+          </div>
         </div>
-      </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

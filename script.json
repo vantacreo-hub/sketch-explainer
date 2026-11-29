@@ -1,52 +1,42 @@
 {
   "meta": {
-    "slug": "video-01-truck-stop",
-    "channel": "Your Channel",
+    "slug": "video-02-cheapest-bakery",
+    "channel": "",
     "accent": "#2f6fed",
-    "stylePrompt": "hand-painted watercolor and ink illustration, loose black ink linework with soft flat watercolor washes, warm orange accents, off-white paper background, storybook style, not a photograph, no text, no letters, no logos, centered composition"
+    "stylePrompt": "hand-painted watercolor and ink illustration, loose black ink linework with soft flat watercolor washes, warm orange accents, off-white paper background, funny expressive cartoon characters, storybook style, not a photograph, no text, no letters, no signs with writing, no logos, centered composition"
   },
   "voice": "en-US-AndrewNeural",
-  "rate": "+0%",
+  "rate": "+6%",
   "scenes": [
     {
-      "text": "Decades ago, long-haul buses crossed the country at night.",
+      "text": "Two bakeries. Same street. Only one made it to Christmas.",
       "image": "scenes/01.png",
-      "prompt": "a long-distance bus driving along a dark highway under a crescent moon"
+      "prompt": "two small bakeries side by side on a street, one with a pastel blue awning and one with an orange awning, bakers standing proudly in front of each, morning light"
     },
     {
-      "text": "Along the road, dozens of tiny stands glowed in the dark.",
+      "text": "Bakery A cut prices. Then cut them again. Basically a bread yard sale.",
       "image": "scenes/02.png",
-      "prompt": "a row of small roadside food stands with warm glowing lights along a highway at night"
+      "prompt": "a baker with giant scissors cutting a giant price tag in half, loaves piled high on tables, bread flying through the air, comedic energy"
     },
     {
-      "text": "Each one hoped the bus would pull over.",
+      "text": "Customers loved it. The owner ate cereal for dinner and slept in the stockroom.",
       "image": "scenes/03.png",
-      "prompt": "stall owners standing hopefully by the road, waving at an approaching bus"
+      "prompt": "a long line of happy customers outside a bakery while the exhausted baker sleeps on flour sacks in the stockroom holding a bowl of cereal"
     },
     {
-      "text": "But the driver never did.",
+      "text": "Bakery B baked fewer loaves, but knew everyone's name. And their dog's name.",
       "image": "scenes/04.png",
-      "prompt": "a bus driving past the small stands without stopping, dust trailing behind"
+      "prompt": "a friendly baker handing a loaf to a smiling customer, a dog wearing a tiny bow tie sitting nearby, warm cozy bakery"
     },
     {
-      "text": "Because every night, he stopped at the same big diner.",
+      "text": "Then flour got expensive. Bakery A had nothing left to cut but its own sanity.",
       "image": "scenes/05.png",
-      "prompt": "a large roadside diner with a big roof and a bus parked in front, passengers walking in"
+      "prompt": "a stressed baker with messy hair and wild eyes holding a nearly empty cash drawer next to an enormous flour sack, steam coming out of ears"
     },
     {
-      "text": "A quiet deal: free meals for the crew, and passengers for the diner.",
+      "text": "Moral: race to the bottom, and the bottom always wins.",
       "image": "scenes/06.png",
-      "prompt": "a bus driver shaking hands with a diner owner, plates of food on a table"
-    },
-    {
-      "text": "The little stands had great food. They just weren't part of the deal.",
-      "image": "scenes/07.png",
-      "prompt": "a small stand owner serving delicious food to nobody, empty stools, orange glow"
-    },
-    {
-      "text": "Being the best isn't always enough. You have to be where the decision is made.",
-      "image": "scenes/08.png",
-      "prompt": "a single lit path leading from the small stands towards the big diner, a map folded on the ground"
+      "prompt": "a baker sliding down a steep hill on a giant bread loaf toward a hole, while a cozy busy bakery thrives in the background"
     }
   ]
 }
