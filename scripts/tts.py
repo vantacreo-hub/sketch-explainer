@@ -87,22 +87,23 @@ def main():
 
         words = None
         last_err = None
-        for attempt in range(1, 5):
+        for attempt in range(1, 7):
             # Percobaan terakhir memakai kecepatan normal bila kecepatan khusus ditolak.
-            r = sc.get("rate", rate) if attempt < 4 else "+0%"
+            r = sc.get("rate", rate) if attempt < 5 else "+0%"
             try:
                 words = asyncio.run(synth(sc["text"], sc.get("voice", voice), r, audio_path))
                 break
             except Exception as e:  # noqa: BLE001
                 last_err = e
-                print(f"    TTS gagal (percobaan {attempt}/4, rate {r}): {e!r}")
-                time.sleep(3 * attempt)
+                print(f"    TTS gagal (percobaan {attempt}/6, rate {r}): {e!r}")
+                time.sleep(6 * attempt)
         if words is None:
             sys.exit(f"TTS gagal untuk adegan {i}: {last_err!r}")
         duration = probe_duration(audio_path)
         if not words:
             words = even_words(sc["text"], duration)
 
+        time.sleep(2)  # jeda antar adegan agar tidak kena pembatasan
         scenes.append(
             {
                 "text": sc["text"],
