@@ -1,0 +1,15 @@
+export type Word = {text: string; start: number; end: number};
+
+export type SceneData = {
+  text: string;
+  image: string; // path relatif terhadap /public, mis. "scenes/01.png"
+  audio: string; // path relatif terhadap /public, mis. "audio/01.mp3"
+  durationInFrames: number;
+  words: Word[]; // detik, relatif terhadap awal adegan
+};
+
+export type Timeline = {
+  fps: number;
+  meta: {channel: string; accent: string; music?: string};
+  scenes: SceneData[];
+};

@@ -1,0 +1,24 @@
+{
+  "name": "sketch-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Video penjelasan bergaya sketsa dengan narasi TTS dan subtitle kata menyala, dirender dengan Remotion.",
+  "scripts": {
+    "placeholders": "python3 scripts/placeholders.py",
+    "tts": "python3 scripts/tts.py",
+    "studio": "remotion studio",
+    "render": "remotion render Main out/video.mp4",
+    "build": "npm run tts && npm run render"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "typescript": "^5.5.0"
+  }
+}
