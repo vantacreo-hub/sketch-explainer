@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://image.pollinations.ai/prompt/"
 SIZE = 1024
 BASE_SEED = 1234
-TRIES = 5
+TRIES = 3
+PASSES = 4
 
 
 def fetch(prompt: str, seed: int) -> bytes:
@@ -31,38 +32,46 @@ def fetch(prompt: str, seed: int) -> bytes:
         return r.read()
 
 
+def make_one(prompt: str, seed: int, out: Path) -> bool:
+    """Satu percobaan. Mengembalikan True bila gambar tersimpan."""
+    try:
+        data = fetch(prompt, seed)
+        img = Image.open(io.BytesIO(data))
+        img.load()
+        img.convert("RGB").save(out, "PNG")
+        print(f"    OK ({img.size[0]}x{img.size[1]})")
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"    gagal: {e!r}")
+        return False
+
+
 def main():
     script = json.loads((ROOT / "script.json").read_text(encoding="utf-8"))
     style = script.get("meta", {}).get("stylePrompt", "")
-    failed = []
+    scenes = list(enumerate(script["scenes"], start=1))
 
-    for i, sc in enumerate(script["scenes"], start=1):
-        out = ROOT / "public" / sc["image"]
-        if out.exists():
-            print(f"[{i}] sudah ada, dilewati: {sc['image']}")
-            continue
-        out.parent.mkdir(parents=True, exist_ok=True)
-        prompt = f"{sc.get('prompt', sc['text'])}, {style}"
-        print(f"[{i}] membuat {sc['image']} ...")
+    for p in range(1, PASSES + 1):
+        todo = [(i, sc) for i, sc in scenes if not (ROOT / "public" / sc["image"]).exists()]
+        if not todo:
+            break
+        print(f"--- putaran {p}/{PASSES}: {len(todo)} gambar belum ada ---")
+        for i, sc in todo:
+            out = ROOT / "public" / sc["image"]
+            out.parent.mkdir(parents=True, exist_ok=True)
+            prompt = f"{sc.get('prompt', sc['text'])}, {style}"
+            print(f"[{i}] membuat {sc['image']} ...")
+            for attempt in range(1, TRIES + 1):
+                if make_one(prompt, BASE_SEED + i, out):
+                    break
+                time.sleep(8 * attempt)
+            time.sleep(4)  # jeda antar adegan agar tidak kena batas laju
+        if any(not (ROOT / "public" / sc["image"]).exists() for _, sc in scenes) and p < PASSES:
+            time.sleep(60)
 
-        for attempt in range(1, TRIES + 1):
-            try:
-                data = fetch(prompt, BASE_SEED + i)
-                img = Image.open(io.BytesIO(data))
-                img.load()
-                img.convert("RGB").save(out, "PNG")
-                print(f"    OK ({img.size[0]}x{img.size[1]})")
-                break
-            except Exception as e:  # noqa: BLE001
-                wait = 10 * attempt
-                print(f"    percobaan {attempt}/{TRIES} gagal: {e!r}; tunggu {wait}s")
-                time.sleep(wait)
-        else:
-            failed.append(sc["image"])
-        time.sleep(3)  # jeda antar permintaan agar tidak kena batas laju
-
-    if failed:
-        sys.exit("Gagal membuat: " + ", ".join(failed))
+    missing = [sc["image"] for _, sc in scenes if not (ROOT / "public" / sc["image"]).exists()]
+    if missing:
+        sys.exit("Belum berhasil: " + ", ".join(missing) + " (jalankan ulang workflow untuk melengkapi)")
 
 
 if __name__ == "__main__":

@@ -40,9 +40,11 @@ jobs:
         run: npm install
 
       - name: Buat gambar yang belum ada (Pollinations)
+        timeout-minutes: 20
         run: python3 scripts/gen_images.py
 
       - name: Commit gambar baru ke repo
+        if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
