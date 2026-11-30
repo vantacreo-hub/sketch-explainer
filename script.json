@@ -17,7 +17,7 @@
     {
       "text": "No consultant. No ads. Just a nervous guy with a clipboard.",
       "image": "scenes/02.png",
-      "prompt": "a nervous sweating cartoon shopkeeper holding a clipboard and pencil in a shop aisle among tools, plain background, no signs"
+      "prompt": "close-up of a nervous sweating cartoon shopkeeper holding a clipboard and pencil, plain pale wall behind him, no shelves, no signs, no writing anywhere"
     },
     {
       "text": "He asked every customer one question: what almost stopped you from buying today?",
@@ -27,7 +27,7 @@
     {
       "text": "The answers? Parking. Labels nobody could read. A door that was always locked.",
       "image": "scenes/04.png",
-      "prompt": "a customer squinting at a tiny box through a huge magnifying glass in a tool aisle, a heavy padlocked door in the background, comedic, plain walls, no signs"
+      "prompt": "a cartoon customer holding a huge magnifying glass up to a tiny cardboard box, beside him a big heavy padlock hanging on a plain closed door, plain pale background, no shelves, no wall signs, no writing anywhere"
     },
     {
       "text": "He fixed them all. Sales doubled. Turns out people love buying things.",
