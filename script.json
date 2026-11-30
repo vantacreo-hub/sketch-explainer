@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "slug": "video-04-hardware-store-question",
+    "channel": "",
+    "accent": "#f59e0b",
+    "background": "#26221f",
+    "stylePrompt": "hand-painted watercolor and ink illustration, loose black ink linework with soft flat watercolor washes, warm orange accents, off-white paper background, funny expressive cartoon characters, storybook style, not a photograph, no text, no letters, no signs with writing, no logos, no signature, centered composition, nothing in the corners, unsigned artwork",
+    "music": "music.mp3",
+    "musicUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+    "musicVolume": 0.18,
+    "musicCredit": "Monkeys Spinning Monkeys Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/"
+  },
+  "voice": "en-US-AndrewNeural",
+  "rate": "+6%",
+  "scenes": [
+    {
+      "text": "A hardware store owner was losing customers and had zero idea why.",
+      "image": "scenes/01.png",
+      "prompt": "a worried cartoon hardware store owner in an apron standing in a nearly empty shop with shelves of tools, a lone tumbleweed rolling across the floor, plain walls, no signs"
+    },
+    {
+      "text": "No consultant. No ads. Just a nervous guy with a clipboard.",
+      "image": "scenes/02.png",
+      "prompt": "close-up of a nervous sweating cartoon shopkeeper holding a clipboard and pencil, plain pale wall behind him, no shelves, no signs, no writing anywhere"
+    },
+    {
+      "text": "He asked every customer one question: what almost stopped you from buying today?",
+      "image": "scenes/03.png",
+      "prompt": "a shopkeeper politely leaning toward a surprised customer holding a paint bucket, a big comic question mark floating between them, plain wall"
+    },
+    {
+      "text": "The answers? Parking. Labels nobody could read. A door that was always locked.",
+      "image": "scenes/04.png",
+      "prompt": "a cartoon customer holding a huge magnifying glass up to a tiny cardboard box, beside him a big heavy padlock hanging on a plain closed door, plain pale background, no shelves, no wall signs, no writing anywhere"
+    },
+    {
+      "text": "He fixed them all. Sales doubled. Turns out people love buying things.",
+      "image": "scenes/05.png",
+      "prompt": "a delighted shopkeeper celebrating with confetti in a busy shop full of smiling customers carrying shovels and paint cans, an overflowing cash register of coins, no signs"
+    },
+    {
+      "text": "Moral: before you spend a dime, ask one simple question.",
+      "image": "scenes/06.png",
+      "prompt": "a shopkeeper holding up one finger like a wise teacher with a glowing lightbulb above his head, warm light, plain background, nothing in the corners"
+    }
+  ]
+}
