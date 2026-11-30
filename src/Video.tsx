@@ -7,7 +7,7 @@ export const Main: React.FC<{timeline: Timeline}> = ({timeline}) => {
   let from = 0;
 
   return (
-    <AbsoluteFill style={{backgroundColor: "#fbfbf8"}}>
+    <AbsoluteFill style={{backgroundColor: timeline.meta.background ?? "#fbfbf8"}}>
       {timeline.meta.music ? (
         <Audio src={staticFile(timeline.meta.music)} volume={0.08} loop />
       ) : null}

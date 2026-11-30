@@ -47,7 +47,7 @@ export const Scene: React.FC<{
           width: 1080,
           height: 1150,
           overflow: "hidden",
-          clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)`,
+          clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0 round 40px)`,
         }}
       >
         <Img
