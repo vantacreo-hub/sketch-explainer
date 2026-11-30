@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "slug": "video-03-gold-rush-shovels",
+    "channel": "",
+    "accent": "#2f6fed",
+    "stylePrompt": "hand-painted watercolor and ink illustration, loose black ink linework with soft flat watercolor washes, warm orange accents, off-white paper background, funny expressive cartoon characters, storybook style, not a photograph, no text, no letters, no signs with writing, no logos, no signature, centered composition, nothing in the corners",
+    "music": "music.mp3",
+    "musicUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3",
+    "musicVolume": 0.18,
+    "musicCredit": "Fluffing a Duck Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/"
+  },
+  "voice": "en-US-AndrewNeural",
+  "rate": "+6%",
+  "scenes": [
+    {
+      "text": "Thousands rushed west to get rich. Spoiler: they mostly got mud.",
+      "image": "scenes/01.png",
+      "prompt": "a crowd of excited cartoon prospectors with pickaxes and pans running across a dusty prairie toward distant hills, covered wagons, dust clouds, plain sky, unsigned artwork"
+    },
+    {
+      "text": "Debt, blisters, and a back that never forgave them.",
+      "image": "scenes/02.png",
+      "prompt": "a muddy exhausted cartoon prospector sitting in a muddy creek holding a pan full of mud, blistered hands, a rock for a pillow, comedic sad face"
+    },
+    {
+      "text": "But everybody needed boots, shovels, and a bed that wasn't a rock.",
+      "image": "scenes/03.png",
+      "prompt": "a pile of shovels, boots and pickaxes on a wooden counter, a ragged prospector peeking over the pile with hungry eyes, plain wall behind, no signs, unsigned artwork"
+    },
+    {
+      "text": "The shopkeeper? Paid every single time, gold or no gold.",
+      "image": "scenes/04.png",
+      "prompt": "a smug cheerful shopkeeper in an apron leaning on a counter counting coins with a big grin, shelves of tools behind, plain wall, no signs"
+    },
+    {
+      "text": "Digging for gold was a gamble. Selling shovels was just a business.",
+      "image": "scenes/05.png",
+      "prompt": "a single sweaty cartoon prospector standing in a deep hole swinging a pickaxe, a small gray storm cloud above his head, a pile of dirt beside the hole, plain empty background, no signs, no buildings, no animals, unsigned artwork"
+    },
+    {
+      "text": "Moral: in a gold rush, sell the shovels.",
+      "image": "scenes/06.png",
+      "prompt": "a smiling shopkeeper handing a shiny shovel to a long line of eager prospectors, warm golden glow, empty hands, no signs, no placards, nothing in the corners, unsigned artwork"
+    }
+  ]
+}
