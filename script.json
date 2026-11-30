@@ -1,42 +1,42 @@
 {
   "meta": {
-    "slug": "video-02-cheapest-bakery",
+    "slug": "video-03-gold-rush-shovels",
     "channel": "",
     "accent": "#2f6fed",
-    "stylePrompt": "hand-painted watercolor and ink illustration, loose black ink linework with soft flat watercolor washes, warm orange accents, off-white paper background, funny expressive cartoon characters, storybook style, not a photograph, no text, no letters, no signs with writing, no logos, centered composition"
+    "stylePrompt": "hand-painted watercolor and ink illustration, loose black ink linework with soft flat watercolor washes, warm orange accents, off-white paper background, funny expressive cartoon characters, storybook style, not a photograph, no text, no letters, no signs with writing, no logos, no signature, centered composition, nothing in the corners"
   },
   "voice": "en-US-AndrewNeural",
   "rate": "+6%",
   "scenes": [
     {
-      "text": "Two bakeries. Same street. Only one made it to Christmas.",
+      "text": "Thousands rushed west to get rich. Spoiler: they mostly got mud.",
       "image": "scenes/01.png",
-      "prompt": "two cartoon bakers standing side by side on a quiet cobblestone street in front of two small shops with striped awnings, plain blank windows and plain walls, no signboards, morning light"
+      "prompt": "a crowd of excited cartoon prospectors with pickaxes and pans running across a dusty prairie toward distant hills, covered wagons, dust clouds, plain sky"
     },
     {
-      "text": "Bakery A cut prices. Then cut them again. Basically a bread yard sale.",
+      "text": "Debt, blisters, and a back that never forgave them.",
       "image": "scenes/02.png",
-      "prompt": "a baker with giant scissors cutting a giant price tag in half, loaves piled high on tables, bread flying through the air, comedic energy"
+      "prompt": "a muddy exhausted cartoon prospector sitting in a muddy creek holding a pan full of mud, blistered hands, a rock for a pillow, comedic sad face"
     },
     {
-      "text": "Customers loved it. The owner ate cereal for dinner and slept in the stockroom.",
+      "text": "But everybody needed boots, shovels, and a bed that wasn't a rock.",
       "image": "scenes/03.png",
-      "prompt": "a long line of happy cartoon customers waiting outside a shop door, in the foreground an exhausted baker asleep on stacked flour sacks with a cereal bowl on his chest, plain walls, no signboards"
+      "prompt": "a pile of shovels, boots and pickaxes on a wooden counter, a ragged prospector eyeing them desperately, plain wall behind, no signs"
     },
     {
-      "text": "Bakery B baked fewer loaves, but knew everyone's name. And their dog's name.",
+      "text": "The shopkeeper? Paid every single time, gold or no gold.",
       "image": "scenes/04.png",
-      "prompt": "close-up of a friendly baker handing a crusty loaf to a smiling customer across a wooden counter, a dog with a tiny bow tie sitting beside them, plain wall behind, no signs"
+      "prompt": "a smug cheerful shopkeeper in an apron leaning on a counter counting coins with a big grin, shelves of tools behind, plain wall, no signs"
     },
     {
-      "text": "Then flour got expensive. Bakery A had nothing left to cut but its own sanity.",
+      "text": "Digging for gold was a gamble. Selling shovels was just a business.",
       "image": "scenes/05.png",
-      "prompt": "a stressed baker with messy hair and wild eyes holding a nearly empty cash drawer next to an enormous flour sack, steam coming out of ears"
+      "prompt": "split scene: on the left a prospector digging a hole under a small storm cloud, on the right a shopkeeper relaxing in a hammock sipping lemonade, comedic, plain background"
     },
     {
-      "text": "Moral: race to the bottom, and the bottom always wins.",
+      "text": "Moral: in a gold rush, sell the shovels.",
       "image": "scenes/06.png",
-      "prompt": "a cartoon baker riding a giant bread loaf like a toboggan down a steep hill toward a cliff edge, plain pale sky, a tiny cozy shop far away in the distance, nothing in the corners"
+      "prompt": "a smiling shopkeeper handing a shiny shovel to a long line of eager prospectors, warm golden glow, nothing in the corners"
     }
   ]
 }
