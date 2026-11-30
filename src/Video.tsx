@@ -1,15 +1,28 @@
 import React from "react";
-import {AbsoluteFill, Audio, Sequence, staticFile} from "remotion";
+import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig} from "remotion";
 import {Scene} from "./Scene";
 import type {Timeline} from "./types";
 
 export const Main: React.FC<{timeline: Timeline}> = ({timeline}) => {
+  const {fps, durationInFrames} = useVideoConfig();
+  const musicVolume = timeline.meta.musicVolume ?? 0.18;
   let from = 0;
 
   return (
     <AbsoluteFill style={{backgroundColor: timeline.meta.background ?? "#fbfbf8"}}>
       {timeline.meta.music ? (
-        <Audio src={staticFile(timeline.meta.music)} volume={0.08} loop />
+        <Audio
+          src={staticFile(timeline.meta.music)}
+          loop
+          volume={(f) =>
+            // fade in 1 dtk, fade out 1,5 dtk di akhir video
+            Math.max(
+              0,
+              musicVolume *
+                Math.min(1, f / fps, (durationInFrames - f) / (fps * 1.5))
+            )
+          }
+        />
       ) : null}
 
       {timeline.scenes.map((scene, i) => {

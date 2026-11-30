@@ -58,6 +58,9 @@ jobs:
             git push origin HEAD:${{ github.ref_name }}
           fi
 
+      - name: Unduh musik latar (bila ada)
+        run: python3 scripts/get_music.py
+
       - name: Narasi + render
         run: npm run build
 
