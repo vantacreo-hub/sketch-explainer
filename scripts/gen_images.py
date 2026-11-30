@@ -26,7 +26,7 @@ BASE_SEED = 1234
 TRIES = 3
 PASSES = 4
 POLLI_CROP_BOTTOM = 48
-CF_CROP_BOTTOM = 56  # watermark Pollinations
+CF_CROP_BOTTOM = 110  # tanda tangan palsu bisa muncul sampai ±10% dari tepi bawah  # watermark Pollinations
 
 HF_TOKEN = os.environ.get("HF_TOKEN", "").strip()
 HF_MODEL = os.environ.get("HF_MODEL", "black-forest-labs/FLUX.1-schnell")

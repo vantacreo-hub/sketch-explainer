@@ -11,7 +11,7 @@
     {
       "text": "Thousands rushed west to get rich. Spoiler: they mostly got mud.",
       "image": "scenes/01.png",
-      "prompt": "a crowd of excited cartoon prospectors with pickaxes and pans running across a dusty prairie toward distant hills, covered wagons, dust clouds, plain sky"
+      "prompt": "a crowd of excited cartoon prospectors with pickaxes and pans running across a dusty prairie toward distant hills, covered wagons, dust clouds, plain sky, unsigned artwork"
     },
     {
       "text": "Debt, blisters, and a back that never forgave them.",
@@ -21,7 +21,7 @@
     {
       "text": "But everybody needed boots, shovels, and a bed that wasn't a rock.",
       "image": "scenes/03.png",
-      "prompt": "a pile of shovels, boots and pickaxes on a wooden counter, a ragged prospector eyeing them desperately, plain wall behind, no signs"
+      "prompt": "a pile of shovels, boots and pickaxes on a wooden counter, a ragged prospector peeking over the pile with hungry eyes, plain wall behind, no signs, unsigned artwork"
     },
     {
       "text": "The shopkeeper? Paid every single time, gold or no gold.",
@@ -31,12 +31,12 @@
     {
       "text": "Digging for gold was a gamble. Selling shovels was just a business.",
       "image": "scenes/05.png",
-      "prompt": "split scene: on the left a prospector digging a hole under a small storm cloud, on the right a shopkeeper relaxing in a hammock sipping lemonade, comedic, plain background"
+      "prompt": "split scene: on the left a prospector digging a hole under a small storm cloud, on the right a shopkeeper relaxing in a hammock sipping a cold drink between two trees, comedic, plain background, no signs, no stand, unsigned artwork"
     },
     {
       "text": "Moral: in a gold rush, sell the shovels.",
       "image": "scenes/06.png",
-      "prompt": "a smiling shopkeeper handing a shiny shovel to a long line of eager prospectors, warm golden glow, nothing in the corners"
+      "prompt": "a smiling shopkeeper handing a shiny shovel to a long line of eager prospectors, warm golden glow, empty hands, no signs, no placards, nothing in the corners, unsigned artwork"
     }
   ]
 }
