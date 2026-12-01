@@ -68,7 +68,7 @@ def main():
     script = json.loads((ROOT / "script.json").read_text(encoding="utf-8"))
     voice = script.get("voice", "en-US-AndrewNeural")
     rate = script.get("rate", "+0%")
-    meta = {k: v for k, v in script.get("meta", {}).items() if k in ("channel", "accent", "music", "musicVolume", "background", "seamless")}
+    meta = {k: v for k, v in script.get("meta", {}).items() if k in ("channel", "accent", "music", "musicVolume", "background", "seamless", "animate")}
 
     missing = [s["image"] for s in script["scenes"] if not (ROOT / "public" / s["image"]).exists()]
     if missing:
@@ -108,6 +108,8 @@ def main():
             {
                 "text": sc["text"],
                 "image": sc["image"],
+                "fg": (sc["image"][:-4] + "_fg.png") if (ROOT / "public" / (sc["image"][:-4] + "_fg.png")).exists() else None,
+                "bg": (sc["image"][:-4] + "_bg.png") if (ROOT / "public" / (sc["image"][:-4] + "_bg.png")).exists() else None,
                 "audio": audio_rel,
                 "durationInFrames": math.ceil((duration + PAD_SECONDS) * FPS),
                 "words": words,

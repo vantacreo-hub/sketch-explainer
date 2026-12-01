@@ -1,11 +1,12 @@
 {
   "meta": {
-    "slug": "test-dark-bg",
+    "slug": "test-animate",
     "channel": "",
     "accent": "#f59e0b",
     "background": "#26221f",
     "stylePrompt": "dark moody hand-painted storybook illustration, deep charcoal brown night background filling the whole frame, characters painted with warm glowing watercolor colors and thin light cream ink outlines, soft warm rim light, funny expressive cartoon characters, not a photograph, no text, no letters, no signs, no logos, no signature, nothing in the corners, empty bottom corners, unsigned artwork",
-    "seamless": true
+    "seamless": true,
+    "animate": true
   },
   "voice": "en-US-AndrewNeural",
   "rate": "+6%",

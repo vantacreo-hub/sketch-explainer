@@ -58,6 +58,13 @@ jobs:
             git push origin HEAD:${{ github.ref_name }}
           fi
 
+      - name: Pisahkan karakter untuk animasi (bila meta.animate)
+        run: |
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('script.json'))['meta'].get('animate') else 1)"; then
+            pip install rembg onnxruntime
+            python3 scripts/cutout.py
+          fi
+
       - name: Unduh musik latar (bila ada)
         run: python3 scripts/get_music.py
 

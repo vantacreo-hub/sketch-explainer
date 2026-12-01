@@ -20,7 +20,8 @@ export const Scene: React.FC<{
   channel: string;
   background?: string;
   seamless?: boolean;
-}> = ({scene, accent, channel, background, seamless}) => {
+  animate?: boolean;
+}> = ({scene, accent, channel, background, seamless, animate}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
 
@@ -35,6 +36,19 @@ export const Scene: React.FC<{
 
   // 3) Zoom sangat pelan sepanjang adegan.
   const zoom = interpolate(frame, [0, durationInFrames], [1, 1.07], clamp);
+
+  // 4) Gerak karakter: napas, goyang, dan lompat kecil mengikuti kata yang diucapkan.
+  const t = frame / fps;
+  let pulse = 0;
+  for (const w of scene.words) {
+    const d = t - w.start;
+    if (d >= 0 && d < 0.2) pulse = Math.max(pulse, Math.sin((Math.PI * d) / 0.2));
+  }
+  const breathe = 1 + 0.014 * Math.sin((2 * Math.PI * t) / 2.3);
+  const sway = 1.8 * Math.sin((2 * Math.PI * t) / 3.4);
+  const hop = -16 * pulse;
+  const hasLayers = animate && scene.fg && scene.bg;
+  const imgStyle = {width: "100%", height: "100%", objectFit: "contain"} as const;
 
   return (
     <AbsoluteFill>
@@ -62,16 +76,27 @@ export const Scene: React.FC<{
         }}
       >
         <Img
-          src={staticFile(scene.image)}
+          src={staticFile(hasLayers ? scene.bg! : scene.image)}
           style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
+            ...imgStyle,
             transform: `scale(${zoom})`,
             filter: `grayscale(${1 - color})`,
             mixBlendMode: seamless ? "lighten" : "normal",
           }}
         />
+        {hasLayers ? (
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              transformOrigin: "50% 85%",
+              transform: `scale(${zoom}) translateY(${hop}px) rotate(${sway}deg) scale(${breathe}, ${1 + (breathe - 1) * 1.6})`,
+              filter: `grayscale(${1 - color})`,
+            }}
+          >
+            <Img src={staticFile(scene.fg!)} style={imgStyle} />
+          </div>
+        ) : null}
       </div>
 
       {/* Subtitle kata menyala */}
