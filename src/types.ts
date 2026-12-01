@@ -2,6 +2,7 @@ export type Word = {text: string; start: number; end: number};
 
 export type SceneData = {
   text: string;
+  clip?: string | null;
   fg?: string | null;
   bg?: string | null;
   image: string; // path relatif terhadap /public, mis. "scenes/01.png"

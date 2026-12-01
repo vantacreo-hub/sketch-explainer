@@ -1,30 +1,52 @@
 {
   "meta": {
-    "slug": "test-animate",
+    "slug": "test-wan-full",
     "channel": "",
     "accent": "#f59e0b",
     "background": "#26221f",
     "stylePrompt": "dark moody hand-painted storybook illustration, deep charcoal brown night background filling the whole frame, characters painted with warm glowing watercolor colors and thin light cream ink outlines, soft warm rim light, funny expressive cartoon characters, not a photograph, no text, no letters, no signs, no logos, no signature, nothing in the corners, empty bottom corners, unsigned artwork",
     "seamless": true,
-    "animate": true
+    "animate": true,
+    "motion": "wan"
   },
   "voice": "en-US-AndrewNeural",
   "rate": "+6%",
   "scenes": [
     {
-      "text": "A pizza shop's menu was longer than a drugstore receipt.",
+      "text": "A café owner noticed something odd: everyone stayed all day, and nobody ordered twice.",
       "image": "scenes/01.png",
-      "prompt": "a stressed cartoon pizza chef holding up an absurdly long blank paper scroll that drapes across the floor, the scroll has only tiny colorful food doodles and no writing, dark plain background"
+      "prompt": "a tired friendly café owner in an apron with arms crossed, looking at one empty coffee cup on a table, plain dark wall",
+      "motion": "she sighs, shakes her head slowly and shrugs"
     },
     {
-      "text": "Across the street, a tiny shop sold one pizza. Just one.",
+      "text": "So one morning, she turned off the Wi-Fi.",
       "image": "scenes/02.png",
-      "prompt": "a confident cartoon pizza maker proudly holding up one single perfect pizza on a wooden peel, dark plain background"
+      "prompt": "a café owner in an apron pulling a router plug from a wall socket with a mischievous grin, plain dark wall",
+      "motion": "she yanks the plug and grins mischievously at the camera"
     },
     {
-      "text": "Moral: be famous for one thing, not forgettable at twelve.",
+      "text": "Customers groaned. Some left. One guy actually talked to another human.",
       "image": "scenes/03.png",
-      "prompt": "a cartoon pizza chef holding up one finger like a wise teacher, a single glowing pizza above his head like a lightbulb, dark plain background"
+      "prompt": "a grumpy customer in a hoodie holding up a phone and groaning, plain dark wall",
+      "motion": "he waves the phone around, groans, then looks surprised"
+    },
+    {
+      "text": "Within a month, tables turned over four times faster.",
+      "image": "scenes/04.png",
+      "prompt": "a happy waitress carrying a tray with several coffee cups, plain dark wall",
+      "motion": "she walks briskly in place, tray steady, smiling"
+    },
+    {
+      "text": "Sales went up, and the regulars started making friends.",
+      "image": "scenes/05.png",
+      "prompt": "a smiling café owner holding up an overflowing cash drawer full of coins, plain dark wall",
+      "motion": "she laughs happily and bounces the cash drawer"
+    },
+    {
+      "text": "Moral: sometimes the best upgrade is removing a feature.",
+      "image": "scenes/06.png",
+      "prompt": "a café owner in an apron holding up one finger like a wise teacher, glowing lightbulb above her head, plain dark wall",
+      "motion": "she raises her finger proudly and nods wisely, the lightbulb flickers"
     }
   ]
 }

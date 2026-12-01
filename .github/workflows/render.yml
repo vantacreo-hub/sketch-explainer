@@ -65,11 +65,28 @@ jobs:
             python3 scripts/cutout.py
           fi
 
+      - name: Gerakkan adegan dengan Wan 2.2 (bila meta.motion = wan)
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('script.json'))['meta'].get('motion')=='wan' else 1)"; then
+            pip install gradio_client numpy
+            python3 scripts/wan_clips.py
+          fi
+
       - name: Unduh musik latar (bila ada)
         run: python3 scripts/get_music.py
 
-      - name: Narasi + render
-        run: npm run build
+      - name: Narasi
+        run: npm run tts
+
+      - name: Sesuaikan klip Wan dengan durasi narasi
+        run: python3 scripts/fit_clips.py
+
+      - name: Render
+        run: npm run render
 
       - uses: actions/upload-artifact@v4
         with:

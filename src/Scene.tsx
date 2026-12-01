@@ -4,6 +4,7 @@ import {
   Audio,
   Easing,
   Img,
+  OffthreadVideo,
   interpolate,
   staticFile,
   useCurrentFrame,
@@ -54,8 +55,14 @@ export const Scene: React.FC<{
     <AbsoluteFill>
       <Audio src={staticFile(scene.audio)} />
 
+      {scene.clip ? (
+        <AbsoluteFill style={{opacity: interpolate(frame, [0, 6], [0, 1], clamp)}}>
+          <OffthreadVideo src={staticFile(scene.clip)} muted style={{width: 1080, height: 1920}} />
+        </AbsoluteFill>
+      ) : null}
+
       {/* Area ilustrasi */}
-      <div
+      {scene.clip ? null : <div
         style={{
           position: "absolute",
           top: 150,
@@ -97,7 +104,7 @@ export const Scene: React.FC<{
             <Img src={staticFile(scene.fg!)} style={imgStyle} />
           </div>
         ) : null}
-      </div>
+      </div>}
 
       {/* Subtitle kata menyala */}
       <div
