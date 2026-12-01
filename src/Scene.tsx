@@ -4,6 +4,8 @@ import {
   Audio,
   Easing,
   Img,
+  Loop,
+  OffthreadVideo,
   interpolate,
   staticFile,
   useCurrentFrame,
@@ -47,7 +49,11 @@ export const Scene: React.FC<{
   const breathe = 1 + 0.014 * Math.sin((2 * Math.PI * t) / 2.3);
   const sway = 1.8 * Math.sin((2 * Math.PI * t) / 3.4);
   const hop = -16 * pulse;
-  const hasLayers = animate && scene.fg && scene.bg;
+  const hasClip = Boolean(scene.clip && scene.clipSeconds);
+  const hasLayers = !hasClip && animate && scene.fg && scene.bg;
+  // Klip AI diperlambat tipis (maks. 0.6x) agar pas dengan durasi adegan; sisanya diulang.
+  const rate = hasClip ? Math.min(1, Math.max(0.6, scene.clipSeconds! / (durationInFrames / fps))) : 1;
+  const clipFrames = hasClip ? Math.max(1, Math.round((scene.clipSeconds! / rate) * fps)) : 1;
   const imgStyle = {width: "100%", height: "100%", objectFit: "contain"} as const;
 
   return (
@@ -75,15 +81,30 @@ export const Scene: React.FC<{
             : {}),
         }}
       >
-        <Img
-          src={staticFile(hasLayers ? scene.bg! : scene.image)}
-          style={{
-            ...imgStyle,
-            transform: `scale(${zoom})`,
-            filter: `grayscale(${1 - color})`,
-            mixBlendMode: seamless ? "lighten" : "normal",
-          }}
-        />
+        {hasClip ? (
+          <Loop durationInFrames={clipFrames}>
+            <OffthreadVideo
+              src={staticFile(scene.clip!)}
+              muted
+              playbackRate={rate}
+              style={{
+                ...imgStyle,
+                filter: `grayscale(${1 - color})`,
+                mixBlendMode: seamless ? "lighten" : "normal",
+              }}
+            />
+          </Loop>
+        ) : (
+          <Img
+            src={staticFile(hasLayers ? scene.bg! : scene.image)}
+            style={{
+              ...imgStyle,
+              transform: `scale(${zoom})`,
+              filter: `grayscale(${1 - color})`,
+              mixBlendMode: seamless ? "lighten" : "normal",
+            }}
+          />
+        )}
         {hasLayers ? (
           <div
             style={{

@@ -103,6 +103,9 @@ def main():
         if not words:
             words = even_words(sc["text"], duration)
 
+        clip_rel = f"clips/{i:02d}.mp4"
+        clip_sec = probe_duration(ROOT / "public" / clip_rel) if (ROOT / "public" / clip_rel).exists() else None
+
         time.sleep(2)  # jeda antar adegan agar tidak kena pembatasan
         scenes.append(
             {
@@ -110,6 +113,8 @@ def main():
                 "image": sc["image"],
                 "fg": (sc["image"][:-4] + "_fg.png") if (ROOT / "public" / (sc["image"][:-4] + "_fg.png")).exists() else None,
                 "bg": (sc["image"][:-4] + "_bg.png") if (ROOT / "public" / (sc["image"][:-4] + "_bg.png")).exists() else None,
+                "clip": clip_rel if clip_sec else None,
+                "clipSeconds": clip_sec,
                 "audio": audio_rel,
                 "durationInFrames": math.ceil((duration + PAD_SECONDS) * FPS),
                 "words": words,
