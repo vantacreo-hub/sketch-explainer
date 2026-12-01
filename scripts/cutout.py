@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pisahkan karakter dari latar (rembg) -> public/scenes/NN_fg.png (karakter) dan NN_bg.png (latar tanpa karakter)."""
+import os
 import json
 import sys
 from pathlib import Path
@@ -32,7 +33,7 @@ def main():
     except Exception as e:
         print("rembg tidak tersedia, animasi dilewati:", e)
         return
-    script = json.loads((ROOT / "script.json").read_text(encoding="utf-8"))
+    script = json.loads((ROOT / os.environ.get("SCRIPT", "script.json")).read_text(encoding="utf-8"))
     session = new_session("isnet-general-use")
     for sc in script["scenes"]:
         src = ROOT / "public" / sc["image"]

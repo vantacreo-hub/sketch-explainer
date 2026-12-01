@@ -133,7 +133,7 @@ def make_one(prompt: str, seed: int, out: Path) -> bool:
 
 
 def main():
-    script = json.loads((ROOT / "script.json").read_text(encoding="utf-8"))
+    script = json.loads((ROOT / os.environ.get("SCRIPT", "script.json")).read_text(encoding="utf-8"))
     style = script.get("meta", {}).get("stylePrompt", "")
     scenes = list(enumerate(script["scenes"], start=1))
     print(f"Penyedia gambar: {PROVIDER}")

@@ -1,0 +1,74 @@
+name: Render clip
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System packages (ffmpeg + libs Chrome untuk Remotion)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libdbus-1-3 libatk1.0-0 \
+            libatk-bridge2.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev \
+            libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2
+
+      - name: Python deps
+        run: pip install -r requirements.txt
+
+      - name: Node deps
+        run: npm install
+
+      - name: Buat gambar (Cloudflare)
+        timeout-minutes: 20
+        env:
+          SCRIPT: clip.json
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 scripts/gen_images.py
+
+      - name: Commit gambar baru ke repo
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/scenes
+          if ! git diff --cached --quiet; then
+            git commit -m "Add generated clip image"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
+
+      - name: Pisahkan karakter
+        env:
+          SCRIPT: clip.json
+        run: |
+          pip install rembg onnxruntime
+          python3 scripts/cutout.py
+
+      - name: Render
+        run: npx remotion render Walk out/video.mp4
+
+      - name: Arsipkan ke branch archive/<slug>
+        run: |
+          SLUG=$(python3 -c "import json;print(json.load(open('clip.json'))['meta']['slug'])")
+          rm -rf /tmp/ar && mkdir /tmp/ar && cp out/video.mp4 clip.json /tmp/ar/ && cd /tmp/ar
+          git init -q -b "archive/$SLUG"
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -q -m "Archive $SLUG (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "archive/$SLUG"
