@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "slug": "clip-comic-walk",
+    "animate": true,
+    "seconds": 8,
+    "stylePrompt": "comic book illustration, bold black ink outlines, halftone dot shading, vibrant saturated flat colors, vintage pop comic style, not a photograph, no text, no letters, no speech bubbles, no signature, unsigned artwork"
+  },
+  "scenes": [
+    {
+      "text": "",
+      "image": "scenes/walk.png",
+      "prompt": "a woman with long wavy blonde hair in a red knee-length dress and beige high heels with a small cream shoulder bag, walking a golden retriever on a red leash, side view facing right, along a dirt path in a sunny city park, green trees, small pond, wooden fence, yellow and pink flowers in the foreground, blue sky with white fluffy clouds, full body of both clearly visible, centered"
+    }
+  ]
+}
