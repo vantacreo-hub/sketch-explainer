@@ -1,6 +1,8 @@
 name: Wan test
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   wan:
     runs-on: ubuntu-latest
