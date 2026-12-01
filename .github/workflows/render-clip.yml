@@ -56,6 +56,7 @@ jobs:
       - name: Pisahkan karakter
         env:
           SCRIPT: clip.json
+          CUT_MODELS: isnet-anime,isnet-general-use,u2net
         run: |
           pip install rembg onnxruntime
           python3 scripts/cutout.py
