@@ -1,0 +1,29 @@
+name: Wan test
+on:
+  workflow_dispatch:
+jobs:
+  wan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: walk-clip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install gradio_client
+      - name: Panggil Wan 2.2 di Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 scripts/wan_test.py
+      - name: Simpan hasil ke branch archive/wan-test
+        if: always()
+        run: |
+          [ -f out/wan.mp4 ] || exit 0
+          rm -rf /tmp/ar && mkdir /tmp/ar && cp out/wan.mp4 /tmp/ar/video.mp4 && cd /tmp/ar
+          git init -q -b archive/wan-test
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -q -m "Wan test"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" archive/wan-test
