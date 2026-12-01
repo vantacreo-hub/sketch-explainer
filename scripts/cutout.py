@@ -34,7 +34,8 @@ def main():
         print("rembg tidak tersedia, animasi dilewati:", e)
         return
     script = json.loads((ROOT / os.environ.get("SCRIPT", "script.json")).read_text(encoding="utf-8"))
-    session = new_session("isnet-general-use")
+    names = os.environ.get("CUT_MODELS", "isnet-general-use").split(",")
+    sessions = [new_session(n.strip()) for n in names]
     for sc in script["scenes"]:
         src = ROOT / "public" / sc["image"]
         stem = src.with_suffix("")
@@ -42,8 +43,12 @@ def main():
         if fg_p.exists() and bg_p.exists():
             continue
         img = Image.open(src).convert("RGB")
-        cut = remove(img, session=session).convert("RGBA")
-        alpha = np.array(cut)[..., 3]
+        alpha = None
+        for session in sessions:
+            a = np.array(remove(img, session=session).convert("RGBA"))[..., 3]
+            alpha = a if alpha is None else np.maximum(alpha, a)
+        cut = img.convert("RGBA")
+        cut.putalpha(Image.fromarray(alpha))
         solid = alpha > 24
         frac = solid.mean()
         print(src.name, f"karakter {frac:.0%} dari gambar")
