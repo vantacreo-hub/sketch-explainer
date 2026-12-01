@@ -16,7 +16,7 @@
     {
       "text": "A pizza shop's menu was longer than a drugstore receipt.",
       "image": "scenes/01.png",
-      "prompt": "a stressed cartoon pizza chef holding an absurdly long paper menu that drapes across the floor, plain pale wall, no signs, no writing anywhere, unsigned artwork"
+      "prompt": "a stressed cartoon pizza chef holding up an absurdly long blank paper scroll that drapes across the floor, the scroll has only tiny colorful food doodles and no writing, plain pale wall, no signs, empty bottom corners, unsigned artwork"
     },
     {
       "text": "Pizza, tacos, sushi, and something called a surprise wrap.",
@@ -36,7 +36,7 @@
     {
       "text": "The line went around the block. Nobody ever asked for sushi.",
       "image": "scenes/05.png",
-      "prompt": "a long line of happy cartoon customers curving around a street corner waiting patiently, a few holding pizza boxes, plain pale street, no signs, no writing, unsigned artwork"
+      "prompt": "a long line of happy cartoon customers curving along a plain curb, a few holding pizza boxes, plain pale background, no buildings, no awning, no signs, no writing, empty bottom corners, unsigned artwork"
     },
     {
       "text": "Moral: be famous for one thing, not forgettable at twelve.",
