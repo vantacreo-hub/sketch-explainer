@@ -1,14 +1,10 @@
 {
   "meta": {
-    "slug": "video-06-pizza-one-thing",
+    "slug": "test-dark-bg",
     "channel": "",
     "accent": "#f59e0b",
     "background": "#26221f",
-    "music": "music.mp3",
-    "musicUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pixel%20Peeker%20Polka%20-%20faster.mp3",
-    "musicVolume": 0.2,
-    "musicCredit": "Pixel Peeker Polka - faster Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
-    "stylePrompt": "hand-painted watercolor and ink illustration, loose black ink linework with soft flat watercolor washes, warm orange accents, off-white paper background, funny expressive cartoon characters, storybook style, not a photograph, no text, no letters, no signs with writing, no logos, no signature, centered composition, nothing in the corners, unsigned artwork"
+    "stylePrompt": "dark moody hand-painted storybook illustration, deep charcoal brown night background filling the whole frame, characters painted with warm glowing watercolor colors and thin light cream ink outlines, soft warm rim light, funny expressive cartoon characters, not a photograph, no text, no letters, no signs, no logos, no signature, nothing in the corners, empty bottom corners, unsigned artwork"
   },
   "voice": "en-US-AndrewNeural",
   "rate": "+6%",
@@ -16,32 +12,17 @@
     {
       "text": "A pizza shop's menu was longer than a drugstore receipt.",
       "image": "scenes/01.png",
-      "prompt": "a stressed cartoon pizza chef holding up an absurdly long blank paper scroll that drapes across the floor, the scroll has only tiny colorful food doodles and no writing, plain pale wall, no signs, empty bottom corners, unsigned artwork"
-    },
-    {
-      "text": "Pizza, tacos, sushi, and something called a surprise wrap.",
-      "image": "scenes/02.png",
-      "prompt": "a cartoon chef juggling a pizza, a taco, a sushi roll and a mysterious foil-wrapped parcel, plain pale background, no signs, no writing, unsigned artwork"
-    },
-    {
-      "text": "It did everything. It mastered nothing.",
-      "image": "scenes/03.png",
-      "prompt": "a tired cartoon chef surrounded by many pans and trays of burnt mixed food, smoke rising, plain pale background, no signs, no writing, unsigned artwork"
+      "prompt": "a stressed cartoon pizza chef holding up an absurdly long blank paper scroll that drapes across the floor, the scroll has only tiny colorful food doodles and no writing, dark plain background"
     },
     {
       "text": "Across the street, a tiny shop sold one pizza. Just one.",
-      "image": "scenes/04.png",
-      "prompt": "a confident cartoon pizza maker proudly holding up one single perfect pizza on a wooden peel, plain pale background, no signs, no writing, unsigned artwork"
-    },
-    {
-      "text": "The line went around the block. Nobody ever asked for sushi.",
-      "image": "scenes/05.png",
-      "prompt": "a long line of happy cartoon customers curving along a plain curb, a few holding pizza boxes, plain pale background, no buildings, no awning, no signs, no writing, empty bottom corners, unsigned artwork"
+      "image": "scenes/02.png",
+      "prompt": "a confident cartoon pizza maker proudly holding up one single perfect pizza on a wooden peel, dark plain background"
     },
     {
       "text": "Moral: be famous for one thing, not forgettable at twelve.",
-      "image": "scenes/06.png",
-      "prompt": "a cartoon pizza chef holding up one finger like a wise teacher, a single glowing pizza above his head like a lightbulb, plain pale background, no signs, no writing, unsigned artwork"
+      "image": "scenes/03.png",
+      "prompt": "a cartoon pizza chef holding up one finger like a wise teacher, a single glowing pizza above his head like a lightbulb, dark plain background"
     }
   ]
 }
