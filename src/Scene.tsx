@@ -18,7 +18,9 @@ export const Scene: React.FC<{
   scene: SceneData;
   accent: string;
   channel: string;
-}> = ({scene, accent, channel}) => {
+  background?: string;
+  seamless?: boolean;
+}> = ({scene, accent, channel, background, seamless}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
 
@@ -47,7 +49,16 @@ export const Scene: React.FC<{
           width: 1080,
           height: 1150,
           overflow: "hidden",
-          clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0 round 40px)`,
+          clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0${seamless ? "" : " round 40px"})`,
+          ...(seamless
+            ? {
+                background: background ?? "#26221f",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%)",
+                WebkitMaskComposite: "source-in",
+                maskComposite: "intersect",
+              }
+            : {}),
         }}
       >
         <Img
@@ -58,6 +69,7 @@ export const Scene: React.FC<{
             objectFit: "contain",
             transform: `scale(${zoom})`,
             filter: `grayscale(${1 - color})`,
+            mixBlendMode: seamless ? "lighten" : "normal",
           }}
         />
       </div>

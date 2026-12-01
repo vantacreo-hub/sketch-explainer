@@ -10,6 +10,6 @@ export type SceneData = {
 
 export type Timeline = {
   fps: number;
-  meta: {channel: string; accent: string; music?: string; musicVolume?: number; background?: string};
+  meta: {channel: string; accent: string; music?: string; musicVolume?: number; background?: string; seamless?: boolean};
   scenes: SceneData[];
 };

@@ -68,7 +68,7 @@ def main():
     script = json.loads((ROOT / "script.json").read_text(encoding="utf-8"))
     voice = script.get("voice", "en-US-AndrewNeural")
     rate = script.get("rate", "+0%")
-    meta = {k: v for k, v in script.get("meta", {}).items() if k in ("channel", "accent", "music", "musicVolume", "background")}
+    meta = {k: v for k, v in script.get("meta", {}).items() if k in ("channel", "accent", "music", "musicVolume", "background", "seamless")}
 
     missing = [s["image"] for s in script["scenes"] if not (ROOT / "public" / s["image"]).exists()]
     if missing:

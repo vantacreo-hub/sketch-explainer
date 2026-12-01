@@ -34,6 +34,8 @@ export const Main: React.FC<{timeline: Timeline}> = ({timeline}) => {
               scene={scene}
               accent={timeline.meta.accent}
               channel={timeline.meta.channel}
+              background={timeline.meta.background}
+              seamless={timeline.meta.seamless}
             />
           </Sequence>
         );
