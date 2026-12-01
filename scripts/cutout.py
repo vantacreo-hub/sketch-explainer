@@ -51,7 +51,7 @@ def main():
             print("  pemisahan meragukan, dilewati")
             continue
         cut.save(fg_p)
-        hole = ndimage.binary_dilation(solid, iterations=14)
+        hole = ndimage.binary_dilation(solid, iterations=26)
         bg = fill_hole(np.array(img), hole)
         Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).save(bg_p)
 
