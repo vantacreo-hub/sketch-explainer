@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "slug": "test-animate",
+    "channel": "",
+    "accent": "#f59e0b",
+    "background": "#26221f",
+    "stylePrompt": "dark moody hand-painted storybook illustration, deep charcoal brown night background filling the whole frame, characters painted with warm glowing watercolor colors and thin light cream ink outlines, soft warm rim light, funny expressive cartoon characters, not a photograph, no text, no letters, no signs, no logos, no signature, nothing in the corners, empty bottom corners, unsigned artwork",
+    "seamless": true,
+    "animate": true
+  },
+  "voice": "en-US-AndrewNeural",
+  "rate": "+6%",
+  "scenes": [
+    {
+      "text": "A pizza shop's menu was longer than a drugstore receipt.",
+      "image": "scenes/01.png",
+      "prompt": "a stressed cartoon pizza chef holding up an absurdly long blank paper scroll that drapes across the floor, the scroll has only tiny colorful food doodles and no writing, dark plain background"
+    },
+    {
+      "text": "Across the street, a tiny shop sold one pizza. Just one.",
+      "image": "scenes/02.png",
+      "prompt": "a confident cartoon pizza maker proudly holding up one single perfect pizza on a wooden peel, dark plain background"
+    },
+    {
+      "text": "Moral: be famous for one thing, not forgettable at twelve.",
+      "image": "scenes/03.png",
+      "prompt": "a cartoon pizza chef holding up one finger like a wise teacher, a single glowing pizza above his head like a lightbulb, dark plain background"
+    }
+  ]
+}
