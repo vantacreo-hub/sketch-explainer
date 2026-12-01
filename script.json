@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "slug": "video-05-barber-prices",
+    "channel": "",
+    "accent": "#f59e0b",
+    "background": "#26221f",
+    "music": "music.mp3",
+    "musicUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hep%20Cats.mp3",
+    "musicVolume": 0.2,
+    "musicCredit": "Hep Cats Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
+    "stylePrompt": "hand-painted watercolor and ink illustration, loose black ink linework with soft flat watercolor washes, warm orange accents, off-white paper background, funny expressive cartoon characters, storybook style, not a photograph, no text, no letters, no signs with writing, no logos, no signature, centered composition, nothing in the corners, unsigned artwork"
+  },
+  "voice": "en-US-AndrewNeural",
+  "rate": "+6%",
+  "scenes": [
+    {
+      "text": "A barber charged ten bucks and was still broke.",
+      "image": "scenes/01.png",
+      "prompt": "a worried cartoon barber in a striped apron holding a comb and scissors next to an empty barber chair, one empty pocket turned inside out, plain pale wall, no signs, no writing anywhere, unsigned artwork"
+    },
+    {
+      "text": "Everyone loved him. Nobody respected his prices.",
+      "image": "scenes/02.png",
+      "prompt": "close-up of a tired cartoon barber with heavy eye bags holding scissors, a single lonely coin on the counter in front of him, plain pale background, no writing anywhere"
+    },
+    {
+      "text": "So he doubled them. His mother called to check on him.",
+      "image": "scenes/03.png",
+      "prompt": "a nervous sweating cartoon barber flipping a blank price card over, an old rotary phone ringing beside him, plain pale background, no writing anywhere"
+    },
+    {
+      "text": "Strangely, the people who stayed started tipping better.",
+      "image": "scenes/04.png",
+      "prompt": "a single smiling cartoon customer in a nice jacket holding out a thick fold of cash as a tip toward the viewer, plain pale background, no writing anywhere, unsigned artwork"
+    },
+    {
+      "text": "The haggling stopped. The customers got nicer. Same scissors, though.",
+      "image": "scenes/05.png",
+      "prompt": "a calm happy cartoon barber trimming a relaxed customer's hair, soft golden light, plain pale background, no mirror, no wall items, no writing anywhere, unsigned artwork"
+    },
+    {
+      "text": "Moral: if you charge like a bargain, people treat you like one.",
+      "image": "scenes/06.png",
+      "prompt": "a cartoon barber holding up one finger like a wise teacher with a glowing lightbulb above his head, golden coins floating around him, plain pale background, empty bottom of the picture, no signature, unsigned artwork"
+    }
+  ]
+}
