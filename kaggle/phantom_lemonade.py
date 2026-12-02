@@ -25,6 +25,11 @@ sh("nvidia-smi || true", check=False)
 sh("df -h /tmp /kaggle/working || true", check=False)
 sh("rm -rf Phantom lem && git clone -q https://github.com/Phantom-video/Phantom.git")
 sh("grep -vi flash Phantom/requirements.txt > Phantom/requirements_noflash.txt")
+cfg = f"{W}/Phantom/phantom_wan/configs/__init__.py"
+txt = open(cfg).read()
+txt = txt.replace("'s2v-1.3B': ('832*480',),", "'s2v-1.3B': ('832*480', '480*832'),")
+open(cfg, "w").write(txt)
+print("patched:", "'480*832'" in txt.split("SUPPORTED_SIZES")[1].split("'s2v-14B'")[0], flush=True)
 sh("pip install -q -r Phantom/requirements_noflash.txt")
 sh("pip install -q -U huggingface_hub")
 os.chdir(f"{W}/Phantom")
@@ -70,26 +75,27 @@ os.makedirs(OUT, exist_ok=True)
 os.chdir(f"{W}/Phantom")
 
 
-def run(key, extra):
-    cmd = (f'python generate.py --task s2v-1.3B --size {SIZE} --ckpt_dir ./Wan2.1-T2V-1.3B '
+def run(key, extra, size):
+    cmd = (f'python generate.py --task s2v-1.3B --size {size} --ckpt_dir ./Wan2.1-T2V-1.3B '
            f'--phantom_ckpt ./Phantom-Wan-Models/Phantom-Wan-1.3B.pth --ref_image "{REFS}" '
            f'--prompt "{STYLE + BEATS[key]}" --base_seed 42 {extra}')
     return sh(cmd, check=False)
 
 
 for key in TO_RUN:
-    before = set(glob.glob("*.mp4"))
-    rc = run(key, "--offload_model True --t5_cpu")
-    if rc != 0:
-        rc = run(key, "")
-    new = sorted(set(glob.glob("*.mp4")) - before, key=os.path.getmtime)
-    if new:
-        shutil.copy(new[-1], f"{OUT}/lemonade_{key}.mp4")
-        print("OK", key, flush=True)
-    else:
+    done = False
+    for size, tag in (("480*832", "portrait"), ("832*480", "landscape")):
+        before = set(glob.glob("*.mp4"))
+        rc = run(key, "--offload_model True --t5_cpu", size)
+        if rc != 0:
+            rc = run(key, "", size)
+        new = sorted(set(glob.glob("*.mp4")) - before, key=os.path.getmtime)
+        if new:
+            shutil.copy(new[-1], f"{OUT}/lemonade_{key}_{tag}.mp4")
+            print("OK", key, tag, flush=True)
+            done = True
+            break
+    if not done:
         print("GAGAL klip", key, flush=True)
 
-# Hapus berkas besar supaya keluaran kernel hanya berisi klip
-for d in ("Phantom", "lem", "refs"):
-    shutil.rmtree(f"{W}/{d}", ignore_errors=True)
 print("Selesai:", os.listdir(OUT))
