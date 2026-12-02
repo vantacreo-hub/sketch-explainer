@@ -7,7 +7,9 @@ import sys
 
 from PIL import Image
 
-W = "/kaggle/working"
+W = "/tmp/w"  # disk sementara yang besar (folder /kaggle/working hanya ~20 GB)
+os.makedirs(W, exist_ok=True)
+os.environ["HF_HOME"] = "/tmp/hf"
 os.chdir(W)
 
 
@@ -20,6 +22,7 @@ def sh(cmd, check=True):
 
 
 sh("nvidia-smi || true", check=False)
+sh("df -h /tmp /kaggle/working || true", check=False)
 sh("rm -rf Phantom lem && git clone -q https://github.com/Phantom-video/Phantom.git")
 sh("grep -vi flash Phantom/requirements.txt > Phantom/requirements_noflash.txt")
 sh("pip install -q -r Phantom/requirements_noflash.txt")
@@ -62,7 +65,7 @@ BEATS = {
 REFS = ",".join(paths[k] for k in ("girl", "driver", "truck", "stand"))
 SIZE = "480*832"
 TO_RUN = ["01"]  # diganti oleh workflow
-OUT = f"{W}/out"
+OUT = "/kaggle/working/out"
 os.makedirs(OUT, exist_ok=True)
 os.chdir(f"{W}/Phantom")
 
