@@ -1,0 +1,92 @@
+"""Kaggle script kernel: Phantom-Wan 1.3B reference-to-video untuk film Lemonade (9:16, 480x832)."""
+import glob
+import os
+import shutil
+import subprocess
+import sys
+
+from PIL import Image
+
+W = "/kaggle/working"
+os.chdir(W)
+
+
+def sh(cmd, check=True):
+    print("$", cmd[:240], flush=True)
+    r = subprocess.run(cmd, shell=True)
+    if check and r.returncode != 0:
+        sys.exit(f"gagal ({r.returncode}): {cmd[:120]}")
+    return r.returncode
+
+
+sh("nvidia-smi || true", check=False)
+sh("rm -rf Phantom lem && git clone -q https://github.com/Phantom-video/Phantom.git")
+sh("grep -vi flash Phantom/requirements.txt > Phantom/requirements_noflash.txt")
+sh("pip install -q -r Phantom/requirements_noflash.txt")
+sh("pip install -q -U huggingface_hub")
+os.chdir(f"{W}/Phantom")
+sh("hf download Wan-AI/Wan2.1-T2V-1.3B --local-dir ./Wan2.1-T2V-1.3B")
+sh('hf download bytedance-research/Phantom --include "Phantom-Wan-1.3B.pth" --local-dir ./Phantom-Wan-Models')
+
+os.chdir(W)
+sh("git clone -q --depth 1 -b lemonade-refs https://github.com/vantacreo-hub/sketch-explainer.git lem")
+os.makedirs(f"{W}/refs", exist_ok=True)
+SPEC = {
+    "girl": ("girl-sheet.jpg", (0.04, 0.38, 0.35, 0.91)),
+    "driver": ("driver-truck.jpg", (0.03, 0.03, 0.37, 0.43)),
+    "truck": ("driver-truck.jpg", (0.43, 0.45, 0.99, 0.73)),
+    "stand": ("stand-props.jpg", (0.30, 0.01, 0.90, 0.52)),
+}
+paths = {}
+for k, (f, (a, b, c, d)) in SPEC.items():
+    im = Image.open(f"{W}/lem/refs/{f}").convert("RGB")
+    w, h = im.size
+    cr = im.crop((int(a * w), int(b * h), int(c * w), int(d * h)))
+    side = max(cr.size)
+    canvas = Image.new("RGB", (side, side), "white")
+    canvas.paste(cr, ((side - cr.width) // 2, (side - cr.height) // 2))
+    p = f"{W}/refs/{k}.png"
+    canvas.save(p)
+    paths[k] = p
+
+STYLE = ("Chunky 2D painterly illustration, rough brush strokes, flat shadow planes, warm golden late-afternoon light, "
+         "teal-blue sky, sunny suburban street. Consistent characters, no deformation, no text. ")
+BEATS = {
+    "01": "The girl behind the lemonade stand hands a paper cup to a customer with one hand and drops a paper slip into a glass jar with the other, smiling. Slow push-in.",
+    "02": "The girl shakes the glass jar of paper slips proudly while the cream-and-teal flatbed truck rolls in from the right and parks at the curb beside the stand. The bald driver steps out holding a clipboard and holds out an open palm.",
+    "03": "The girl opens the round metal cash tin on the table: only three coins slide inside. Her smile drops. The driver taps his clipboard and points at the lowering sun.",
+    "04": "The girl runs along the sidewalk toward the colorful houses carrying the glass jar, side tracking shot, neighbors at doors shrug and turn out empty pockets.",
+    "05": "The girl walks back slumped to the stand and props a cardboard sign showing a coin and a crossed-out paper slip against the table; the driver watches with folded arms.",
+    "06": "Neighbors drop coins into the tin one by one; the girl counts coins into the driver's palm, he nods, sets the crate of lemons on the table and drives away. Wide golden-hour finish.",
+}
+REFS = ",".join(paths[k] for k in ("girl", "driver", "truck", "stand"))
+SIZE = "480*832"
+TO_RUN = ["01"]  # diganti oleh workflow
+OUT = f"{W}/out"
+os.makedirs(OUT, exist_ok=True)
+os.chdir(f"{W}/Phantom")
+
+
+def run(key, extra):
+    cmd = (f'python generate.py --task s2v-1.3B --size {SIZE} --ckpt_dir ./Wan2.1-T2V-1.3B '
+           f'--phantom_ckpt ./Phantom-Wan-Models/Phantom-Wan-1.3B.pth --ref_image "{REFS}" '
+           f'--prompt "{STYLE + BEATS[key]}" --base_seed 42 {extra}')
+    return sh(cmd, check=False)
+
+
+for key in TO_RUN:
+    before = set(glob.glob("*.mp4"))
+    rc = run(key, "--offload_model True --t5_cpu")
+    if rc != 0:
+        rc = run(key, "")
+    new = sorted(set(glob.glob("*.mp4")) - before, key=os.path.getmtime)
+    if new:
+        shutil.copy(new[-1], f"{OUT}/lemonade_{key}.mp4")
+        print("OK", key, flush=True)
+    else:
+        print("GAGAL klip", key, flush=True)
+
+# Hapus berkas besar supaya keluaran kernel hanya berisi klip
+for d in ("Phantom", "lem", "refs"):
+    shutil.rmtree(f"{W}/{d}", ignore_errors=True)
+print("Selesai:", os.listdir(OUT))

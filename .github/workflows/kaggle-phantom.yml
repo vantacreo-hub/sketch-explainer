@@ -1,0 +1,55 @@
+name: Kaggle Phantom
+on:
+  workflow_dispatch:
+    inputs:
+      clips:
+        description: "Nomor klip yang dibuat, pisahkan koma (01-06)"
+        default: "01"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: lemonade-refs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install kaggle
+      - name: Kirim kernel ke Kaggle dan tunggu
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          CLIPS: ${{ github.event.inputs.clips }}
+        run: |
+          set -e
+          [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ] || { echo "Secret KAGGLE_USERNAME / KAGGLE_KEY belum diisi"; exit 1; }
+          mkdir -p k out
+          LIST=$(python3 -c "import os;print(','.join(repr(x.strip()) for x in os.environ['CLIPS'].split(',') if x.strip()))")
+          sed "s/^TO_RUN = .*/TO_RUN = [${LIST}]/" kaggle/phantom_lemonade.py > k/phantom_lemonade.py
+          cat > k/kernel-metadata.json <<EOF
+          {"id":"${KAGGLE_USERNAME}/phantom-lemonade","title":"phantom-lemonade","code_file":"phantom_lemonade.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,"dataset_sources":[],"competition_sources":[],"kernel_sources":[]}
+          EOF
+          kaggle kernels push -p k
+          for i in $(seq 1 600); do
+            S=$(kaggle kernels status "${KAGGLE_USERNAME}/phantom-lemonade" 2>&1 || true)
+            echo "$(date +%H:%M) $S"
+            case "$S" in *COMPLETE*|*ERROR*|*CANCEL*) break;; esac
+            sleep 30
+          done
+          kaggle kernels output "${KAGGLE_USERNAME}/phantom-lemonade" -p out || true
+          ls -la out
+      - name: Simpan hasil ke branch archive/lemonade-phantom
+        if: always()
+        run: |
+          ls out/*.mp4 out/*.log 2>/dev/null || exit 0
+          rm -rf /tmp/ar && mkdir /tmp/ar && cp out/*.mp4 out/*.log /tmp/ar/ 2>/dev/null || true
+          cd /tmp/ar
+          git init -q -b archive/lemonade-phantom
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -q -m "Phantom clips from Kaggle"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" archive/lemonade-phantom
