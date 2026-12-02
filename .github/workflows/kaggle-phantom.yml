@@ -26,7 +26,8 @@ jobs:
           CLIPS: ${{ github.event.inputs.clips }}
         run: |
           set -e
-          [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_API_TOKEN" ] || { echo "Secret KAGGLE_USERNAME / KAGGLE_API_TOKEN belum diisi"; exit 1; }
+          [ -n "$KAGGLE_USERNAME" ] || { echo "KURANG: secret KAGGLE_USERNAME kosong atau namanya salah"; exit 1; }
+          [ -n "$KAGGLE_API_TOKEN" ] || { echo "KURANG: secret KAGGLE_API_TOKEN kosong atau namanya salah"; exit 1; }
           mkdir -p k out
           LIST=$(python3 -c "import os;print(','.join(repr(x.strip()) for x in os.environ['CLIPS'].split(',') if x.strip()))")
           sed "s/^TO_RUN = .*/TO_RUN = [${LIST}]/" kaggle/phantom_lemonade.py > k/phantom_lemonade.py
