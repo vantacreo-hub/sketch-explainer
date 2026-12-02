@@ -42,11 +42,23 @@ jobs:
             sleep 30
           done
           kaggle kernels output "${KAGGLE_USERNAME}/phantom-lemonade" -p out || true
+          echo "=== LOG KAGGLE (200 baris terakhir) ==="
+          python3 - <<'PY'
+          import glob, json
+          for f in glob.glob("out/*.log"):
+              try:
+                  rows = json.load(open(f))
+                  lines = "".join(r.get("data", "") for r in rows).splitlines()
+              except Exception:
+                  lines = open(f, errors="replace").read().splitlines()
+              print("\n".join(lines[-200:]))
+          PY
+          rm -rf out/Phantom out/lem out/refs
           ls -la out
       - name: Simpan hasil ke branch archive/lemonade-phantom
         if: always()
         run: |
-          ls out/*.mp4 out/*.log 2>/dev/null || exit 0
+          ls out/*.mp4 out/*.log >/dev/null 2>&1 || exit 0
           rm -rf /tmp/ar && mkdir /tmp/ar && cp out/*.mp4 out/*.log /tmp/ar/ 2>/dev/null || true
           cd /tmp/ar
           git init -q -b archive/lemonade-phantom
