@@ -18,15 +18,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install kaggle
+      - run: pip install -U kaggle
       - name: Kirim kernel ke Kaggle dan tunggu
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           CLIPS: ${{ github.event.inputs.clips }}
         run: |
           set -e
-          [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ] || { echo "Secret KAGGLE_USERNAME / KAGGLE_KEY belum diisi"; exit 1; }
+          [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_API_TOKEN" ] || { echo "Secret KAGGLE_USERNAME / KAGGLE_API_TOKEN belum diisi"; exit 1; }
           mkdir -p k out
           LIST=$(python3 -c "import os;print(','.join(repr(x.strip()) for x in os.environ['CLIPS'].split(',') if x.strip()))")
           sed "s/^TO_RUN = .*/TO_RUN = [${LIST}]/" kaggle/phantom_lemonade.py > k/phantom_lemonade.py
