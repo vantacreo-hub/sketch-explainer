@@ -30,6 +30,18 @@ txt = open(cfg).read()
 txt = txt.replace("'s2v-1.3B': ('832*480',),", "'s2v-1.3B': ('832*480', '480*832'),")
 open(cfg, "w").write(txt)
 print("patched:", "'480*832'" in txt.split("SUPPORTED_SIZES")[1].split("'s2v-14B'")[0], flush=True)
+att = f"{W}/Phantom/phantom_wan/modules/attention.py"
+t = open(att).read()
+hook = "    half_dtypes = (torch.float16, torch.bfloat16)\n    assert dtype in half_dtypes"
+fallback = (
+    "    if not (FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE):\n"
+    "        return attention(q, k, v, q_lens=q_lens, k_lens=k_lens, dropout_p=dropout_p, softmax_scale=softmax_scale,\n"
+    "                         q_scale=q_scale, causal=causal, window_size=window_size, deterministic=deterministic, dtype=dtype)\n"
+)
+if hook in t and "return attention(q, k, v, q_lens" not in t:
+    t = t.replace(hook, fallback + hook, 1)
+    open(att, "w").write(t)
+print("attention patched:", "return attention(q, k, v, q_lens" in open(att).read(), flush=True)
 sh("pip install -q -r Phantom/requirements_noflash.txt")
 sh("pip install -q -U huggingface_hub")
 os.chdir(f"{W}/Phantom")
