@@ -67,6 +67,39 @@ const Ledger: React.FC<{rows: LedgerRow[]; words: SceneData["words"]; t: number;
   </div>
 );
 
+
+// Debu/serpihan melayang: lapis jauh kecil dan pelan, lapis dekat besar, buram, dan lebih cepat.
+const motes = (t: number, camX: number, depth: "far" | "near", color: string) => {
+  const n = depth === "far" ? 14 : 7;
+  const f = depth === "far" ? 0.3 : 1.5;
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < n; i++) {
+    const r1 = ((i * 7919 + (depth === "far" ? 11 : 53)) % 1000) / 1000;
+    const r2 = ((i * 104729 + 17) % 1000) / 1000;
+    const r3 = ((i * 15485863 + 5) % 1000) / 1000;
+    const size = depth === "far" ? 5 + r3 * 6 : 22 + r3 * 26;
+    const x = (((r1 * 1300 + t * (6 + 10 * r2) * f - camX * f * 0.8) % 1300) + 1300) % 1300 - 110;
+    const y = (((r2 * 1000 - t * (10 + 16 * r3) * f) % 1000) + 1000) % 1000;
+    out.push(
+      <div
+        key={`${depth}${i}`}
+        style={{
+          position: "absolute",
+          left: x,
+          top: y,
+          width: size,
+          height: size,
+          borderRadius: "50%",
+          background: color,
+          opacity: depth === "far" ? 0.28 : 0.2,
+          filter: depth === "far" ? "none" : "blur(7px)",
+        }}
+      />
+    );
+  }
+  return out;
+};
+
 export const Scene: React.FC<{
   scene: SceneData;
   accent: string;
@@ -74,7 +107,9 @@ export const Scene: React.FC<{
   background?: string;
   seamless?: boolean;
   animate?: boolean;
-}> = ({scene, accent, channel, background, seamless, animate}) => {
+  parallax?: boolean;
+  index?: number;
+}> = ({scene, accent, channel, background, seamless, animate, parallax, index = 0}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
 
@@ -103,6 +138,26 @@ export const Scene: React.FC<{
   const hasLayers = animate && scene.fg && scene.bg;
   const imgStyle = {width: "100%", height: "100%", objectFit: "contain"} as const;
 
+  // Kamera parallax: tiap adegan memakai gerakan berbeda; lapisan dekat bergeser lebih jauh daripada lapisan jauh.
+  const par = Boolean(parallax && scene.fg);
+  const p01 = frame / Math.max(1, durationInFrames);
+  const ez = Easing.inOut(Easing.quad)(p01);
+  let camX = 0;
+  let camY = 0;
+  let dolly = 0;
+  const pat = index % 4;
+  if (pat === 0) dolly = 0.12 * ez; // dorong masuk
+  else if (pat === 1) { camX = -80 + 160 * ez; dolly = 0.04; } // geser ke kanan
+  else if (pat === 2) { camX = 80 - 160 * ez; camY = 24 - 48 * ez; dolly = 0.05 * ez; } // geser ke kiri
+  else { dolly = 0.12 * (1 - ez); camY = -34 * ez; } // tarik mundur
+  const layerStyle = (f: number, base: number) =>
+    ({
+      position: "absolute",
+      inset: 0,
+      transformOrigin: "50% 60%",
+      transform: `translate(${-camX * f}px, ${-camY * f}px) scale(${base * (1 + dolly * (0.3 + 0.9 * f))})`,
+    }) as React.CSSProperties;
+
   return (
     <AbsoluteFill>
       <Audio src={staticFile(scene.audio)} />
@@ -128,6 +183,37 @@ export const Scene: React.FC<{
             : {}),
         }}
       >
+        {par ? (
+          <>
+            <div style={layerStyle(0.25, 1.08)}>
+              <Img
+                src={staticFile(scene.far ?? scene.bg!)}
+                style={{...imgStyle, filter: `grayscale(${1 - color})`, mixBlendMode: seamless ? "lighten" : "normal"}}
+              />
+            </div>
+            <div style={{position: "absolute", inset: 0}}>{motes(t, camX, "far", "#f5d9a8")}</div>
+            {scene.mid ? (
+              <div style={layerStyle(0.6, 1.04)}>
+                <Img src={staticFile(scene.mid)} style={{...imgStyle, filter: `grayscale(${1 - color})`}} />
+              </div>
+            ) : null}
+            <div style={layerStyle(1.0, 1.0)}>
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  transformOrigin: "50% 85%",
+                  transform: `translateY(${hop}px) rotate(${sway}deg) scale(${breathe}, ${1 + (breathe - 1) * 1.6})`,
+                  filter: `grayscale(${1 - color})`,
+                }}
+              >
+                <Img src={staticFile(scene.fg!)} style={imgStyle} />
+              </div>
+            </div>
+            <div style={{position: "absolute", inset: 0}}>{motes(t, camX, "near", "#f59e0b")}</div>
+          </>
+        ) : (
+          <>
         <Img
           src={staticFile(hasLayers ? scene.bg! : scene.image)}
           style={{
@@ -150,6 +236,8 @@ export const Scene: React.FC<{
             <Img src={staticFile(scene.fg!)} style={imgStyle} />
           </div>
         ) : null}
+          </>
+        )}
       </div>
 
       {scene.ledger?.length ? (

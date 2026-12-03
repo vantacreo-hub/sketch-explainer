@@ -12,6 +12,8 @@ export type SceneData = {
   ledger?: LedgerRow[];
   text: string;
   fg?: string | null;
+  mid?: string | null;
+  far?: string | null;
   bg?: string | null;
   image: string; // path relatif terhadap /public, mis. "scenes/01.png"
   audio: string; // path relatif terhadap /public, mis. "audio/01.mp3"
@@ -21,6 +23,6 @@ export type SceneData = {
 
 export type Timeline = {
   fps: number;
-  meta: {channel: string; accent: string; music?: string; musicVolume?: number; background?: string; seamless?: boolean; animate?: boolean};
+  meta: {channel: string; accent: string; music?: string; musicVolume?: number; background?: string; seamless?: boolean; animate?: boolean; parallax?: boolean};
   scenes: SceneData[];
 };

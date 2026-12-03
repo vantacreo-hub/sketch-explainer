@@ -33,12 +33,15 @@ def main():
         print("rembg tidak tersedia, animasi dilewati:", e)
         return
     script = json.loads((ROOT / "script.json").read_text(encoding="utf-8"))
+    parallax = bool(script.get("meta", {}).get("parallax"))
     session = new_session("isnet-general-use")
     for sc in script["scenes"]:
         src = ROOT / "public" / sc["image"]
         stem = src.with_suffix("")
         fg_p, bg_p = Path(f"{stem}_fg.png"), Path(f"{stem}_bg.png")
-        if fg_p.exists() and bg_p.exists():
+        mid_p, far_p = Path(f"{stem}_mid.png"), Path(f"{stem}_far.png")
+        need_layers = parallax and not (mid_p.exists() or far_p.exists())
+        if fg_p.exists() and bg_p.exists() and not need_layers:
             continue
         img = Image.open(src).convert("RGB")
         cut = remove(img, session=session).convert("RGBA")
@@ -51,8 +54,24 @@ def main():
             continue
         cut.save(fg_p)
         hole = ndimage.binary_dilation(solid, iterations=14)
-        bg = fill_hole(np.array(img), hole)
-        Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).save(bg_p)
+        bg = np.clip(fill_hole(np.array(img), hole), 0, 255).astype(np.uint8)
+        Image.fromarray(bg).save(bg_p)
+
+        if not parallax:
+            continue
+        # Tahap 2 (parallax): cari benda menonjol berikutnya di latar (lapak, peti, kerumunan) -> lapisan tengah.
+        cut2 = remove(Image.fromarray(bg), session=session).convert("RGBA")
+        a2 = np.array(cut2)[..., 3]
+        solid2 = a2 > 24
+        frac2 = solid2.mean()
+        print("  lapisan tengah", f"{frac2:.0%}")
+        if frac2 < 0.04 or frac2 > 0.8:
+            print("  tanpa lapisan tengah")
+            continue
+        cut2.save(mid_p)
+        hole2 = ndimage.binary_dilation(solid2, iterations=14)
+        far = np.clip(fill_hole(bg, hole2), 0, 255).astype(np.uint8)
+        Image.fromarray(far).save(far_p)
 
 
 if __name__ == "__main__":

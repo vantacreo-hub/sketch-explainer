@@ -60,7 +60,7 @@ jobs:
 
       - name: Pisahkan karakter untuk animasi (bila meta.animate)
         run: |
-          if python3 -c "import json,sys; sys.exit(0 if json.load(open('script.json'))['meta'].get('animate') else 1)"; then
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('script.json'))['meta'].get('animate') or json.load(open('script.json'))['meta'].get('parallax') else 1)"; then
             pip install rembg onnxruntime
             python3 scripts/cutout.py
           fi

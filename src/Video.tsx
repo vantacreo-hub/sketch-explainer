@@ -31,6 +31,8 @@ export const Main: React.FC<{timeline: Timeline}> = ({timeline}) => {
         return (
           <Sequence key={i} from={start} durationInFrames={scene.durationInFrames}>
             <Scene
+              index={i}
+              parallax={timeline.meta.parallax}
               scene={scene}
               accent={timeline.meta.accent}
               channel={timeline.meta.channel}

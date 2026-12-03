@@ -1,6 +1,6 @@
 {
   "meta": {
-    "slug": "test-flat-money-lemonade-v2-draft",
+    "slug": "test-flat-money-lemonade-parallax",
     "channel": "",
     "accent": "#f59e0b",
     "background": "#26221f",
@@ -10,7 +10,8 @@
     "musicCredit": "Monkeys Spinning Monkeys Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
     "seamless": true,
     "animate": true,
-    "stylePrompt": "flat vector editorial cartoon illustration, thick clean cream outlines, solid flat colors with no gradients, simple geometric shapes, round mitten hands without separate fingers, funny expressive characters, deep charcoal brown background (#26221f) filling the whole frame edge to edge, amber yellow for money and lemons, warm limited palette, not a photograph, no text, no letters, no numbers, no logos, no signature, empty bottom corners"
+    "stylePrompt": "flat vector editorial cartoon illustration, thick clean cream outlines, solid flat colors with no gradients, simple geometric shapes, round mitten hands without separate fingers, funny expressive characters, deep charcoal brown background (#26221f) filling the whole frame edge to edge, amber yellow for money and lemons, warm limited palette, not a photograph, no text, no letters, no numbers, no logos, no signature, empty bottom corners",
+    "parallax": true
   },
   "voice": "en-US-AndrewNeural",
   "rate": "+6%",
