@@ -10,14 +10,20 @@
     "musicCredit": "Monkeys Spinning Monkeys Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
     "seamless": true,
     "animate": true,
-    "stylePrompt": "flat vector editorial cartoon illustration, thick clean cream outlines, solid flat colors with no gradients, simple geometric shapes, round mitten hands without separate fingers, funny expressive characters, deep charcoal brown background (#26221f) filling the whole frame edge to edge, amber yellow for money and lemons, warm limited palette, not a photograph, no text, no letters, no numbers, no logos, no signature, empty bottom corners"
+    "stylePrompt": "flat vector editorial cartoon illustration, thick clean cream outlines, solid flat colors with no gradients, simple geometric shapes, round mitten hands without separate fingers, funny expressive characters, deep charcoal brown background (#26221f) filling the whole frame edge to edge, amber yellow for money and lemons, warm limited palette, not a photograph, no text, no letters, no numbers, no logos, no signature, empty bottom corners",
+    "refImages": [
+      "refs/mia-flat.png"
+    ],
+    "imageModel": "black-forest-labs/flux-2-klein-9b",
+    "normalizeBg": true,
+    "refPrompt": "Use the girl in the reference image as the character: identical face and hair, two pigtails, yellow t-shirt, small pouch at her left hip, same flat cartoon style, but dressed in knee-length brown shorts and drawn with cute child proportions (big head, short body). Her whole head and body stay fully inside the frame."
   },
   "voice": "en-US-AndrewNeural",
   "rate": "+6%",
   "scenes": [
     {
       "text": "Mia sold sixty cups of lemonade today. Her best day ever.",
-      "prompt": "a cartoon girl Mia with two pigtails (never braids), yellow t-shirt, small pouch at her left hip, round mitten hands, grinning behind a small wooden lemonade stand with a striped awning and a glass pitcher of lemonade, a long line of happy kids waiting, empty dark space in the top third, characters in the lower two thirds, no signs, no writing, unsigned artwork",
+      "prompt": "Mia, a cheerful young girl, grinning behind a small wooden lemonade stand with a striped awning and a glass pitcher of lemonade, a line of happy kids waiting, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
       "ledger": [
         {
           "label": "SALES",
@@ -31,7 +37,7 @@
     },
     {
       "text": "On paper, she made one hundred twenty dollars of profit.",
-      "prompt": "a cartoon girl Mia with two pigtails (never braids), yellow t-shirt, small pouch at her left hip, round mitten hands, proud victory pose with fists on hips, a tall stack of golden coins beside her, small lemonade stand behind, empty dark space in the top third, characters in the lower two thirds, no signs, no writing, unsigned artwork",
+      "prompt": "Mia, a cheerful young girl, proud victory pose with fists on hips, a tall stack of golden coins beside her, small lemonade stand behind, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
       "ledger": [
         {
           "label": "SALES",
@@ -51,7 +57,7 @@
     },
     {
       "text": "But almost everyone said, put it on my tab.",
-      "prompt": "a cartoon girl Mia with two pigtails (never braids), yellow t-shirt, small pouch at her left hip, round mitten hands, eyebrows raised behind the stand, a crowd of kids each holding up a small blank paper note, an open round metal tin on the counter with only two coins in it, empty dark space in the top third, characters in the lower two thirds, no signs, no writing, unsigned artwork",
+      "prompt": "Mia, a cheerful young girl, eyebrows raised behind a counter, a crowd of kids each holding up a small blank paper note, an open round metal tin on the counter with only two coins in it, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
       "ledger": [
         {
           "label": "PROFIT",
@@ -67,7 +73,7 @@
           "tone": "loss"
         },
         {
-          "label": "IOUS",
+          "label": "IOUs",
           "from": 0,
           "to": 174,
           "at": 8,
@@ -78,7 +84,7 @@
     },
     {
       "text": "Lemons need cash. Her customers paid in promises.",
-      "prompt": "a cartoon girl Mia with two pigtails (never braids), yellow t-shirt, small pouch at her left hip, round mitten hands, staring into an empty round metal tin, kids walking away waving blank paper notes, a wooden crate of lemons on the ground, empty dark space in the top third, characters in the lower two thirds, no signs, no writing, unsigned artwork",
+      "prompt": "Mia, a cheerful young girl, staring into an empty round metal tin she holds, kids walking away waving blank paper notes, a wooden crate of lemons on the ground, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
       "ledger": [
         {
           "label": "PROFIT",
@@ -93,7 +99,7 @@
           "tone": "loss"
         },
         {
-          "label": "IOUS",
+          "label": "IOUs",
           "from": 174,
           "to": 174,
           "tone": "neutral"
@@ -103,7 +109,7 @@
     },
     {
       "text": "Next morning, lemons cost sixty dollars. She had six.",
-      "prompt": "a cartoon girl Mia with two pigtails (never braids), yellow t-shirt, small pouch at her left hip, round mitten hands, standing at a fruit crate holding one single lemon in both hands, looking worried, a huge pile of lemons far out of reach, empty dark space in the top third, characters in the lower two thirds, no signs, no writing, unsigned artwork",
+      "prompt": "Mia, a cheerful young girl, standing next to a huge pile of lemons, holding one single lemon in both hands, looking worried, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
       "ledger": [
         {
           "label": "PROFIT",
@@ -129,7 +135,7 @@
     },
     {
       "text": "Moral: Profit is an opinion. Cash is a fact.",
-      "prompt": "a cartoon girl Mia with two pigtails (never braids), yellow t-shirt, small pouch at her left hip, round mitten hands, sitting on an upside-down crate with her chin in her hands, one lemon in her lap, an empty round metal tin beside her, small lemonade stand behind, empty dark space in the top third, characters in the lower two thirds, no signs, no writing, unsigned artwork",
+      "prompt": "Mia, a cheerful young girl, sitting on an upside-down wooden crate with her chin in her hands, one lemon in her lap, an empty round metal tin beside her, small lemonade stand behind, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
       "ledger": [
         {
           "label": "PROFIT",

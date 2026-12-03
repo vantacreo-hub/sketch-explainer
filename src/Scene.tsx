@@ -111,17 +111,17 @@ export const Scene: React.FC<{
       <div
         style={{
           position: "absolute",
-          top: 150,
+          top: scene.ledger?.length ? 480 : 150,
           left: 0,
           width: 1080,
-          height: 1150,
+          height: scene.ledger?.length ? 820 : 1150,
           overflow: "hidden",
           clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0${seamless ? "" : " round 40px"})`,
           ...(seamless
             ? {
                 background: background ?? "#26221f",
                 WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%)",
+                  "linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 12%, #000 94%, transparent 100%)",
                 WebkitMaskComposite: "source-in",
                 maskComposite: "intersect",
               }
