@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "slug": "test-flat-money-lemonade-v2-draft",
+    "channel": "",
+    "accent": "#f59e0b",
+    "background": "#26221f",
+    "music": "music.mp3",
+    "musicUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+    "musicVolume": 0.2,
+    "musicCredit": "Monkeys Spinning Monkeys Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
+    "seamless": true,
+    "animate": true,
+    "stylePrompt": "flat vector editorial cartoon illustration, thick clean cream outlines, solid flat colors with no gradients, simple geometric shapes, round mitten hands without separate fingers, funny expressive characters, deep charcoal brown background (#26221f) filling the whole frame edge to edge, amber yellow for money and lemons, warm limited palette, not a photograph, no text, no letters, no numbers, no logos, no signature, empty bottom corners"
+  },
+  "voice": "en-US-AndrewNeural",
+  "rate": "+6%",
+  "scenes": [
+    {
+      "text": "Mia sold sixty cups of lemonade today. Her best day ever.",
+      "prompt": "Mia, a cheerful young girl, grinning behind a small wooden lemonade stand with a striped awning and a glass pitcher of lemonade, a line of happy kids waiting, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
+      "ledger": [
+        {
+          "label": "SALES",
+          "from": 0,
+          "to": 180,
+          "at": 2,
+          "tone": "gain"
+        }
+      ],
+      "image": "scenes/01.png"
+    },
+    {
+      "text": "On paper, she made one hundred twenty dollars of profit.",
+      "prompt": "Mia, a cheerful young girl, proud victory pose with fists on hips, a tall stack of golden coins beside her, small lemonade stand behind, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
+      "ledger": [
+        {
+          "label": "SALES",
+          "from": 180,
+          "to": 180,
+          "tone": "neutral"
+        },
+        {
+          "label": "PROFIT",
+          "from": 0,
+          "to": 120,
+          "at": 4,
+          "tone": "gain"
+        }
+      ],
+      "image": "scenes/02.png"
+    },
+    {
+      "text": "But almost everyone said, put it on my tab.",
+      "prompt": "Mia, a cheerful young girl, eyebrows raised behind a counter, a crowd of kids each holding up a small blank paper note, an open round metal tin on the counter with only two coins in it, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
+      "ledger": [
+        {
+          "label": "PROFIT",
+          "from": 120,
+          "to": 120,
+          "tone": "gain"
+        },
+        {
+          "label": "CASH",
+          "from": 60,
+          "to": 6,
+          "at": 8,
+          "tone": "loss"
+        },
+        {
+          "label": "IOUs",
+          "from": 0,
+          "to": 174,
+          "at": 8,
+          "tone": "neutral"
+        }
+      ],
+      "image": "scenes/03.png"
+    },
+    {
+      "text": "Lemons need cash. Her customers paid in promises.",
+      "prompt": "Mia, a cheerful young girl, staring into an empty round metal tin she holds, kids walking away waving blank paper notes, a wooden crate of lemons on the ground, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
+      "ledger": [
+        {
+          "label": "PROFIT",
+          "from": 120,
+          "to": 120,
+          "tone": "gain"
+        },
+        {
+          "label": "CASH",
+          "from": 6,
+          "to": 6,
+          "tone": "loss"
+        },
+        {
+          "label": "IOUs",
+          "from": 174,
+          "to": 174,
+          "tone": "neutral"
+        }
+      ],
+      "image": "scenes/04.png"
+    },
+    {
+      "text": "Next morning, lemons cost sixty dollars. She had six.",
+      "prompt": "Mia, a cheerful young girl, standing next to a huge pile of lemons, holding one single lemon in both hands, looking worried, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
+      "ledger": [
+        {
+          "label": "PROFIT",
+          "from": 120,
+          "to": 120,
+          "tone": "gain"
+        },
+        {
+          "label": "CASH",
+          "from": 6,
+          "to": 6,
+          "tone": "loss"
+        },
+        {
+          "label": "NEED",
+          "from": 0,
+          "to": 60,
+          "at": 4,
+          "tone": "loss"
+        }
+      ],
+      "image": "scenes/05.png"
+    },
+    {
+      "text": "Moral: Profit is an opinion. Cash is a fact.",
+      "prompt": "Mia, a cheerful young girl, sitting on an upside-down wooden crate with her chin in her hands, one lemon in her lap, an empty round metal tin beside her, small lemonade stand behind, solid dark brown background, a little empty dark space above her head, no signs, no writing, unsigned artwork",
+      "ledger": [
+        {
+          "label": "PROFIT",
+          "from": 120,
+          "to": 120,
+          "tone": "gain"
+        },
+        {
+          "label": "CASH",
+          "from": 6,
+          "to": 6,
+          "tone": "loss"
+        }
+      ],
+      "image": "scenes/06.png"
+    }
+  ]
+}
