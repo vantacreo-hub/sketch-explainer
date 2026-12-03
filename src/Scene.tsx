@@ -10,9 +10,62 @@ import {
   useVideoConfig,
 } from "remotion";
 import {Subtitles} from "./Subtitles";
-import type {SceneData} from "./types";
+import type {LedgerRow, SceneData} from "./types";
 
 const clamp = {extrapolateLeft: "clamp", extrapolateRight: "clamp"} as const;
+
+
+const TONES = {gain: "#f59e0b", loss: "#f87171", neutral: "#e7e0d6"} as const;
+
+const Ledger: React.FC<{rows: LedgerRow[]; words: SceneData["words"]; t: number; accent: string}> = ({
+  rows,
+  words,
+  t,
+  accent,
+}) => (
+  <div
+    style={{
+      position: "absolute",
+      top: 175,
+      left: 90,
+      right: 90,
+      display: "flex",
+      flexDirection: "column",
+      gap: 14,
+      fontFamily: "'Helvetica Neue', Arial, sans-serif",
+    }}
+  >
+    {rows.map((r, i) => {
+      const wi = Math.min(r.at ?? 0, Math.max(words.length - 1, 0));
+      const start = r.from === r.to ? 0 : words[wi]?.start ?? 0;
+      const k = Math.min(1, Math.max(0, (t - start) / 0.9));
+      const eased = 1 - Math.pow(1 - k, 3);
+      const value = Math.round(r.from + (r.to - r.from) * eased);
+      const color = r.tone === "gain" ? accent : TONES[r.tone ?? "neutral"];
+      const appear = Math.min(1, Math.max(0, (t - Math.max(0, start - 0.15) - i * 0.0) / 0.25));
+      const pop = k > 0 && k < 1 ? 1 + 0.06 * Math.sin(Math.PI * k) : 1;
+      return (
+        <div
+          key={r.label}
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "baseline",
+            padding: "12px 30px",
+            borderRadius: 22,
+            background: "rgba(0,0,0,0.38)",
+            border: `3px solid ${color}`,
+            opacity: appear,
+            transform: `translateY(${(1 - appear) * -18}px) scale(${pop})`,
+          }}
+        >
+          <span style={{color: "#cfc7bb", fontWeight: 700, fontSize: 38, letterSpacing: 4}}>{r.label}</span>
+          <span style={{color, fontWeight: 800, fontSize: 64}}>${value.toLocaleString("en-US")}</span>
+        </div>
+      );
+    })}
+  </div>
+);
 
 export const Scene: React.FC<{
   scene: SceneData;
@@ -98,6 +151,10 @@ export const Scene: React.FC<{
           </div>
         ) : null}
       </div>
+
+      {scene.ledger?.length ? (
+        <Ledger rows={scene.ledger} words={scene.words} t={t} accent={accent} />
+      ) : null}
 
       {/* Subtitle kata menyala */}
       <div

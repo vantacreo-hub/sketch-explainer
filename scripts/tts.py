@@ -110,6 +110,7 @@ def main():
                 "image": sc["image"],
                 "fg": (sc["image"][:-4] + "_fg.png") if (ROOT / "public" / (sc["image"][:-4] + "_fg.png")).exists() else None,
                 "bg": (sc["image"][:-4] + "_bg.png") if (ROOT / "public" / (sc["image"][:-4] + "_bg.png")).exists() else None,
+                "ledger": sc.get("ledger"),
                 "audio": audio_rel,
                 "durationInFrames": math.ceil((duration + PAD_SECONDS) * FPS),
                 "words": words,

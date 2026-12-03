@@ -1,6 +1,15 @@
 export type Word = {text: string; start: number; end: number};
 
+export type LedgerRow = {
+  label: string;
+  from: number;
+  to: number;
+  at?: number; // indeks kata yang memicu animasi angka (default 0)
+  tone?: "gain" | "loss" | "neutral";
+};
+
 export type SceneData = {
+  ledger?: LedgerRow[];
   text: string;
   fg?: string | null;
   bg?: string | null;
